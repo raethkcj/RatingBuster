@@ -61,7 +61,7 @@ L["Convert Expertise into Dodge Reduction and Parry Reduction"] = "Разбив�
 L["Stat Breakdown"] = "Конвертация статов"
 L["Changes the display of base stats"] = "Показывать расчет базовых характеристик"
 L["Show base stat conversions"] = "Базовые характеристики"
-L["Select when to show base stat conversions in tooltips. Modifier keys needs to be pressed before showing the tooltips."] = "Выберите когда показывать изменение базовых статов в подсказке. Модификатор клавиш должен быть нажатым перед показом подсказки."
+L["Show base stat conversions in tooltips"] = "Show base stat conversions in tooltips"
 L["Changes the display of %s"] = "Изменить отображение %s"
 ---------------------------------------------------------------------------
 L["Stat Summary"] = "Итого:"
