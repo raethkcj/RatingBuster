@@ -1037,7 +1037,7 @@ end
 StatLogic.StatModTable["ALL"] = {
 	["ADD_HEALTH_MOD_STA"] = {
 		{
-			["value"] = 10,
+			["value"] = 15,
 		},
 	},
 	["ADD_MANA_MOD_INT"] = {
