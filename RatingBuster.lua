@@ -75,7 +75,9 @@ local function GetPrimaryTalentTree(_, _, specGroup)
 end
 
 local function GetPrimaryTraitGroup(specGroup)
+	local maxSpent, maxIndex = 0, InitialSpecialization
 	local configID = C_SpecializationInfo.GetCombatConfigIDForSpecGroup(specGroup)
+	if not configID then return maxIndex end
 	local configInfo = C_Traits.GetConfigInfo(configID)
 	local treeID = configInfo.treeIDs[1]
 	local displayInfos = C_Traits.GetGroupDisplayInfoByTreeID(treeID)
@@ -86,7 +88,6 @@ local function GetPrimaryTraitGroup(specGroup)
 		groupIndices[displayInfo.groupID] = displayInfo.orderIndex + 1
 	end
 	local groupCurrencyInfos = C_Traits.GetGroupCurrencyInfo(configID, groupIDs)
-	local maxSpent, maxIndex = 0, InitialSpecialization
 	for _, groupCurrencyInfo in ipairs(groupCurrencyInfos) do
 		local spent = groupCurrencyInfo.currencyInfos[1].spent
 		if spent > maxSpent then
