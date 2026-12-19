@@ -101,7 +101,6 @@ Type `/rb` or `/ratingbuster` to open the options menu GUI, or add a slash comma
 	- `showManaRegenFromSpi` - Show Mana Regen from Spirit
 	- `showHP5FromSpi` - Show Health Regen from Spirit
 - `sum` - Options for stat summary
-	- `showSum` - Show stat summary in tooltips
 	- `ignore` - Ignore stuff when calculating the stat summary
 		- `sumIgnoreUnused` - Show stat summary only for highest level armor type and items you can use with uncommon quality and up
 		- `sumIgnoreEquipped` - Hide stat summary for equipped items
@@ -109,9 +108,8 @@ Type `/rb` or `/ratingbuster` to open the options menu GUI, or add a slash comma
 		- `sumIgnoreGems` - Ignore gems on items when calculating the stat summary
 - `sumDiffStyle` - Display diff values in the main tooltip or only in compare tooltips
 	values"comp", "main"}
-- `space` - Add a empty line before or after stat summary
-	- `sumBlankLine` - Add a empty line before stat summary
-	- `sumBlankLineAfter` - Add a empty line after stat summary
+	- `sumBlankLine` - Add an empty line before stat summary
+	- `sumBlankLineAfter` - Add an empty line after stat summary
 - `sumShowIcon` - Show the sigma icon before stat summary
 - `sumShowTitle` - Show the title text before stat summary
 - `showZeroValueStat` - Show zero value stats in summary for consistancy

@@ -524,23 +524,17 @@ local options = {
 					get = getGlobalOption,
 					set = setGlobalOption,
 					args = {
-						showSum = {
-							type = 'toggle',
-							name = L["Show stat summary"],
-							desc = L["Show stat summary in tooltips"],
-							order = 1,
-						},
 						calcSum = {
 							type = 'toggle',
 							name = L["Calculate stat sum"],
 							desc = L["Calculate the total stats for the item"],
-							order = 2,
+							order = 1,
 						},
 						calcDiff = {
 							type = 'toggle',
 							name = L["Calculate stat diff"],
 							desc = L["Calculate the stat difference for the item and equipped items"],
-							order = 3,
+							order = 2,
 						},
 						sumDiffStyle = {
 							type = 'select',
@@ -550,6 +544,15 @@ local options = {
 								["comp"] = "Compare",
 								["main"] = "Main"
 							},
+							order = 3,
+						},
+						sumHideMain = {
+							type = 'toggle',
+							name = L["Hide main tooltip sum"],
+							desc = L["Hide main tooltip sum"],
+							hidden = function()
+								return db.global.sumDiffStyle == "main"
+							end,
 							order = 4,
 						},
 						hideBlizzardComparisons = {
@@ -626,13 +629,13 @@ local options = {
 								sumBlankLine = {
 									type = 'toggle',
 									name = L["Add before summary"],
-									desc = L["Add a empty line before stat summary"],
+									desc = L["Add an empty line before stat summary"],
 									order = 10,
 								},
 								sumBlankLineAfter = {
 									type = 'toggle',
 									name = L["Add after summary"],
-									desc = L["Add a empty line after stat summary"],
+									desc = L["Add an empty line after stat summary"],
 									order = 11,
 								},
 							},
@@ -1389,10 +1392,10 @@ local globalDefaults = {
 	textColor = CreateColor(1.0, 0.996, 0.545),
 	enableReforgeUI = true,
 
-	showSum = true,
 	calcSum = true,
 	calcDiff = true,
 	sumDiffStyle = "main",
+	sumHideMain = false,
 	hideBlizzardComparisons = true,
 	showItemID = false,
 	showItemLevel = false,
@@ -1740,6 +1743,7 @@ do
 		showMP5NCFromSpi = { "showManaRegenNotCastingFromManaRegen", "showManaRegenOutOfCombatFromManaRegen" },
 		ratingPhysical = { "showMeleeHitFromHitRating", "showMeleeCritFromCritRating", "showMeleeHasteFromHasteRating" },
 		ratingSpell = { "showSpellHitFromHitRating", "showSpellCritFromCritRating", "showSpellHasteFromHasteRating" },
+		showSum = { "calcSum", "calcDiff" },
 	}
 
 	function addon.MigrateOptions(db)
@@ -2463,7 +2467,7 @@ function RatingBuster.ProcessTooltip(tooltip)
 	end
 
 	-- Stat Summary
-	if db.global.showSum then
+	if db.global.calcSum or db.global.calcDiff then
 		RatingBuster:StatSummary(tooltip, lines, link, statModContext)
 	end
 
@@ -4722,6 +4726,8 @@ function RatingBuster:StatSummary(tooltip, lines, link, statModContext)
 			if tooltipLevel > 0 then
 				local item = GetTooltipItem(mainTooltip)
 				statData.diff1 = select(tooltipLevel, StatLogic:GetDiff(item, db.global.sumIgnoreEnchant, gems))
+			elseif db.global.sumHideMain then
+				wipe(statData.sum)
 			end
 		else
 			statData.diff1, statData.diff2 = StatLogic:GetDiff(link, db.global.sumIgnoreEnchant, gems)
