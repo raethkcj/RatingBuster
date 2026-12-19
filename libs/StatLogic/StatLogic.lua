@@ -2731,7 +2731,7 @@ end
 -- Calculates the stat difference from the specified item and your currently equipped items.
 ---@param item string itemLink of target item
 ---@param ignoreEnchant? boolean
----@param gemInfo GemInfo
+---@param gemInfo? GemInfo
 ---@param equippedWith string?
 ---@return StatTable? diff1
 ---@return StatTable? diff2

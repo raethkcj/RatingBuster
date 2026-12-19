@@ -4650,7 +4650,7 @@ function RatingBuster:StatSummary(tooltip, lines, link, statModContext)
 	-- Main Tooltip: tooltipLevel = 0
 	-- Compare Tooltip 1: tooltipLevel = 1
 	-- Compare Tooltip 2: tooltipLevel = 2
-	local id
+	local id, mainLink, diffLink1, diffLink2
 	local tooltipLevel = 0
 	---@type GameTooltip
 	local mainTooltip = tooltip
@@ -4662,23 +4662,23 @@ function RatingBuster:StatSummary(tooltip, lines, link, statModContext)
 			mainTooltip = owner
 		end
 		-- Determine tooltip level
-		local item = GetTooltipItem(mainTooltip)
-		local _, mainlink, difflink1, difflink2 = StatLogic:GetDiffID(item, db.global.sumIgnoreEnchant, equippedWith)
-		if link == mainlink then
+		local mainItem = GetTooltipItem(mainTooltip)
+		id, mainLink, diffLink1, diffLink2 = StatLogic:GetDiffID(mainItem, db.global.sumIgnoreEnchant, equippedWith)
+		if link == mainLink then
 			tooltipLevel = 0
-		elseif link == difflink1 then
+		elseif link == diffLink1 then
 			tooltipLevel = 1
-		elseif link == difflink2 then
+		elseif link == diffLink2 then
 			tooltipLevel = 2
 		end
 		-- Construct id
 		if tooltipLevel > 0 then
-			id = link..mainlink
+			id = link..mainLink
 		else
 			id = "sum"..link
 		end
 	else
-		id = StatLogic:GetDiffID(link, db.global.sumIgnoreEnchant, equippedWith)
+		id, mainLink, diffLink1, diffLink2 = StatLogic:GetDiffID(link, db.global.sumIgnoreEnchant, equippedWith)
 	end
 	if not id then return end
 
@@ -4725,6 +4725,13 @@ function RatingBuster:StatSummary(tooltip, lines, link, statModContext)
 		else
 			statData.diff1, statData.diff2 = StatLogic:GetDiff(link, db.global.sumIgnoreEnchant, gems)
 		end
+	end
+
+	if diffLink1 == mainLink then
+		statData.diff1 = nil
+	end
+	if diffLink2 == mainLink then
+		statData.diff2 = nil
 	end
 
 	local summary = {}
