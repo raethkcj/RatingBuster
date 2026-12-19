@@ -4719,7 +4719,8 @@ function RatingBuster:StatSummary(tooltip, lines, link, statModContext)
 	if db.global.calcDiff then
 		if db.global.sumDiffStyle == "comp" then
 			if tooltipLevel > 0 then
-				statData.diff1 = select(tooltipLevel, StatLogic:GetDiff(mainTooltip, db.global.sumIgnoreEnchant, gems))
+				local item = GetTooltipItem(mainTooltip)
+				statData.diff1 = select(tooltipLevel, StatLogic:GetDiff(item, db.global.sumIgnoreEnchant, gems))
 			end
 		else
 			statData.diff1, statData.diff2 = StatLogic:GetDiff(link, db.global.sumIgnoreEnchant, gems)
