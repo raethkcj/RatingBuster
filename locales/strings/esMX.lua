@@ -1,5 +1,5 @@
 --[[
-Name: RatingBuster esES locale
+Name: RatingBuster esMX locale
 Translated by:
 - carahuevo@Curse
 - Zendor@Mandokir
@@ -8,9 +8,8 @@ Translated by:
 local _, addon = ...
 
 ---@type RatingBusterLocale
-local L = LibStub("AceLocale-3.0"):NewLocale("RatingBuster", "esES")
+local L = LibStub("AceLocale-3.0"):NewLocale("RatingBuster", "esMX")
 if not L then return end
-addon.S = {}
 local S = addon.S
 local StatLogic = LibStub("StatLogic")
 ----
@@ -137,8 +136,8 @@ L["Haste <- Haste Rating"] = "Velocidad <- Índice Velocidad"
 L["Ranged Hit Chance <- Hit Rating, Weapon Skill Rating, Ranged Hit Rating"] = "Ranged Hit Chance <- Hit Rating, Weapon Skill Rating, Ranged Hit Rating"
 L["Ranged Crit Chance <- Crit Rating, Agility, Weapon Skill Rating, Ranged Crit Rating"] = "Ranged Crit Chance <- Crit Rating, Agility, Weapon Skill Rating, Ranged Crit Rating"
 L["Ranged Haste <- Haste Rating, Ranged Haste Rating"] = "Ranged Haste <- Haste Rating, Ranged Haste Rating"
-L["Spell Hit Chance <- Spell Hit Rating"] = "prob. Golpe Hech. <- Índice Golpe Hech."
 L["Spell Crit Chance <- Spell Crit Rating, Intellect"] = "prob. Critico Hech. <- Índice Critico Hech., Intelecto"
+L["Spell Hit Chance <- Spell Hit Rating"] = "prob. Golpe Hech. <- Índice Golpe Hech."
 L["Spell Haste <- Spell Haste Rating"] = "Velocidad Hech. <- Índice Velocidad Hech."
 L["Mana Regen <- Mana Regen, Spirit"] = "Regen. mana <- Regen. mana, Espíritu"
 L["Mana Regen while not casting <- Spirit"] = "Regen. mana mientras no se lanza <- Espíritu"
@@ -209,7 +208,7 @@ L["statPatterns"] = {
 	[StatLogic.Stats.Spirit] = { SPELL_STAT5_NAME:lower() },
 	[StatLogic.Stats.HighestPrimary] = { SPELL_STAT1_NAME:lower(), SPELL_STAT2_NAME:lower(), SPELL_STAT4_NAME:lower(), SPELL_STAT5_NAME:lower() },
 
-	[StatLogic.Stats.DefenseRating] = { "índice de defensa" },
+	[StatLogic.Stats.DefenseRating] = { "la defensa" },
 	[StatLogic.Stats.Defense] = { DEFENSE:lower() },
 	[StatLogic.Stats.DodgeRating] = { "índice de esquivar", "esquivar" },
 	[StatLogic.Stats.BlockRating] = { "índice de bloqueo", "bloquear" },
@@ -221,32 +220,32 @@ L["statPatterns"] = {
 	[StatLogic.Stats.RangedAttackPower] = { "poder de ataque" },
 	[StatLogic.Stats.FeralAttackPower] = { "poder de ataque" },
 
-	[StatLogic.Stats.MeleeCritRating] = { "índice de golpe crítico cuerpo a cuerpo", "índice de golpe crítico", "golpe crítico" },
-	[StatLogic.Stats.RangedCritRating] = { "índice de golpe crítico a distancia" },
-	[StatLogic.Stats.SpellCritRating] = { "índice de golpe crítico con hechizos" },
-	[StatLogic.Stats.CritRating] = { "índice de golpe crítico", "golpe crítico" },
+	[StatLogic.Stats.MeleeCritRating] = { "golpe crítico cuerpo a cuerpo", "golpe crítico" },
+	[StatLogic.Stats.RangedCritRating] = { "golpe crítico a distancia" },
+	[StatLogic.Stats.SpellCritRating] = { "golpe crítico con hechizos" },
+	[StatLogic.Stats.CritRating] = { "golpe crítico" },
 
-	[StatLogic.Stats.MeleeHitRating] = { "índice de golpe cuerpo a cuerpo", "índice de golpe", "golpe" },
-	[StatLogic.Stats.RangedHitRating] = { "índice de golpe a distancia" },
-	[StatLogic.Stats.SpellHitRating] = { "índice de golpe con hechizo" },
-	[StatLogic.Stats.HitRating] = { "índice de golpe", "golpe" },
+	[StatLogic.Stats.MeleeHitRating] = { "golpe cuerpo a cuerpo", "golpe" },
+	[StatLogic.Stats.RangedHitRating] = { "golpe a distancia" },
+	[StatLogic.Stats.SpellHitRating] = { "golpe con hechizo" },
+	[StatLogic.Stats.HitRating] = { "golpe" },
 
-	[StatLogic.Stats.ResilienceRating] = { "índice de temple", "temple jcj" },
+	[StatLogic.Stats.ResilienceRating] = { "temple jcj", "temple" },
 	[StatLogic.Stats.PvpPowerRating] = { ITEM_MOD_PVP_POWER_SHORT:lower() },
 
-	[StatLogic.Stats.MeleeHasteRating] = { "índice de celeridad con cuerpo a cuerpo", "índice de velocidad de lanzamiento de ataques", "celeridad" },
-	[StatLogic.Stats.RangedHasteRating] = { "índice de celeridad a distancia" },
-	[StatLogic.Stats.SpellHasteRating] = { "índice de celeridad con hechizos" },
-	[StatLogic.Stats.HasteRating] = { "índice de velocidad de lanzamiento de ataques", "celeridad" },
+	[StatLogic.Stats.MeleeHasteRating] = { "celeridad con cuerpo a cuerpo", "celeridad", "índice de velocidad" },
+	[StatLogic.Stats.RangedHasteRating] = { "celeridad a distancia" },
+	[StatLogic.Stats.SpellHasteRating] = { "celeridad con hechizos" },
+	[StatLogic.Stats.HasteRating] = { "celeridad", "índice de velocidad" },
 
-	[StatLogic.Stats.ExpertiseRating] = { "índice de pericia", "pericia" },
+	[StatLogic.Stats.ExpertiseRating] = { "pericia" },
 
 	[StatLogic.Stats.AllStats] = { SPELL_STATALL:lower() },
 	[StatLogic.Stats.Primary] = { "estadística útil" },
 
-	[StatLogic.Stats.ArmorPenetrationRating] = { "índice de penetración de armadura" },
+	[StatLogic.Stats.ArmorPenetrationRating] = { "penetración de armadura" },
 	[StatLogic.Stats.MasteryRating] = { "maestría" },
-	[StatLogic.Stats.HighestSecondary] = { "maestría", "índice de velocidad de lanzamiento de ataques", "celeridad", "índice de golpe crítico", "golpe crítico", },
+	[StatLogic.Stats.HighestSecondary] = { "maestría", "celeridad", "índice de velocidad", "golpe crítico", },
 	[StatLogic.Stats.Armor] = { ARMOR:lower() },
 }
 -------------------------

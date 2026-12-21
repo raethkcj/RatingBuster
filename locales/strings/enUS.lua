@@ -8,7 +8,6 @@ local _, addon = ...
 
 ---@type RatingBusterDefaultLocale
 local L = LibStub("AceLocale-3.0"):NewLocale("RatingBuster", "enUS", true)
-addon.S = {}
 local S = addon.S
 local StatLogic = LibStub("StatLogic")
 L["RatingBuster Options"] = true

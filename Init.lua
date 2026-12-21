@@ -26,3 +26,8 @@ addon.race = select(2, UnitRace("player"))
 
 ---@class RatingBusterDefaultLocale : RatingBusterLocale
 ---@field [string] string|true
+
+-- Short locale strings for breakdowns
+addon.S = {}
+-- Breakdown patterns
+addon.P = {}
