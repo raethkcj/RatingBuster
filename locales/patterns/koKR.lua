@@ -6,10 +6,6 @@ Translated by:
 ]]
 
 local _, addon = ...
-
----@type RatingBusterLocale
-local L = LibStub("AceLocale-3.0"):NewLocale("RatingBuster", "koKR")
-if not L then return end
 local P = addon.P
 local StatLogic = LibStub("StatLogic")
 
@@ -55,7 +51,7 @@ P[StatLogic.Stats.ExpertiseRating] = { "숙련도", "숙련" }
 P[StatLogic.Stats.AllStats] = { SPELL_STATALL:lower() }
 P[StatLogic.Stats.Primary] = { "유용한 능력치" }
 
-	[StatLogic.Stats.ArmorPenetrationRating] = { "방어구 관통력" },	--armor penetration rating
+P[StatLogic.Stats.ArmorPenetrationRating] = { "방어구 관통력" }
 P[StatLogic.Stats.MasteryRating] = { "특화" }
 P[StatLogic.Stats.HighestSecondary] = { "특화", "공격 가속도", "가속", "가속도", "치명타 적중도", "치명타 및 극대화", }
 P[StatLogic.Stats.Armor] = { ARMOR:lower() }

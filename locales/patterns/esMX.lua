@@ -6,10 +6,6 @@ Translated by:
 ]]
 
 local _, addon = ...
-
----@type RatingBusterLocale
-local L = LibStub("AceLocale-3.0"):NewLocale("RatingBuster", "esMX")
-if not L then return end
 local P = addon.P
 local StatLogic = LibStub("StatLogic")
 

@@ -325,6 +325,7 @@
         "ITEM_MOD_HASTE_RANGED_RATING",
         "ENCHANTED_TOOLTIP_LINE",
         "IF_EQUIPPED_TOGETHER",
-        "TooltipUtil"
+        "TooltipUtil",
+        "ITEM_MOD_PVP_POWER_SHORT"
     ]
 }

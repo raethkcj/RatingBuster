@@ -1,8 +1,4 @@
 local _, addon = ...
-
----@type RatingBusterLocale
-local L = LibStub("AceLocale-3.0"):NewLocale("RatingBuster", "ptBR")
-if not L then return end
 local P = addon.P
 local StatLogic = LibStub("StatLogic")
 
