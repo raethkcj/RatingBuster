@@ -31,7 +31,8 @@ embeds.xml
 Init.lua
 
 # Localization
-locales\[TextLocale].lua
+locales\patterns\[TextLocale].lua
+locales\strings\strings.xml
 
 # Core
 TipHooker.lua
