@@ -18,11 +18,11 @@ addon.class = select(2, UnitClass("player"))
 addon.race = select(2, UnitRace("player"))
 
 ---@class RatingBusterLocale
----@field numberPatterns table
----@field exclusions table
----@field separators table
----@field statPatterns { [Stat]: string[] }
 ---@field [string] string
 
 ---@class RatingBusterDefaultLocale : RatingBusterLocale
 ---@field [string] string|true
+
+-- Breakdown patterns
+---@type { [Stat]: string[] }
+addon.P = {}

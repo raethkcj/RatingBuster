@@ -10,8 +10,6 @@ local _, addon = ...
 ---@type RatingBusterLocale
 local L = LibStub("AceLocale-3.0"):NewLocale("RatingBuster", "koKR")
 if not L then return end
-addon.S = {}
-local S = addon.S
 local StatLogic = LibStub("StatLogic")
 ----
 -- This file is coded in UTF-8
@@ -188,67 +186,6 @@ L["Select the primary profile for use with the swap profile keybind. If spec pro
 L["Secondary Profile"] = "Secondary Profile"
 L["Select the secondary profile for use with the swap profile keybind. If spec profiles are enabled, this will instead use the Secondary Talents profile."] = "Select the secondary profile for use with the swap profile keybind. If spec profiles are enabled, this will instead use the Secondary Talents profile."
 
--- These patterns are used to reposition stat breakdowns.
--- They are not mandatory; if not present for a given stat,
--- the breakdown will simply appear after the number.
--- They will only ever position the breakdown further after the number; not before it.
--- E.g. default positioning:
---   "Strength +5 (10 AP)"
---   "+5 (10 AP) Strength"
--- If "strength" is added in statPatterns:
---   "Strength +5 (10 AP)"
---   "+5 Strength (10 AP)"
--- The strings are lowerecased and passed into string.find,
--- so you should escape the magic characters ^$()%.[]*+-? with a %
--- Use /rb debug to help with debugging stat patterns
-L["statPatterns"] = {
-	[StatLogic.Stats.Strength] = { SPELL_STAT1_NAME:lower() },
-	[StatLogic.Stats.Agility] = { SPELL_STAT2_NAME:lower() },
-	[StatLogic.Stats.Stamina] = { SPELL_STAT3_NAME:lower() },
-	[StatLogic.Stats.Intellect] = { SPELL_STAT4_NAME:lower() },
-	[StatLogic.Stats.Spirit] = { SPELL_STAT5_NAME:lower() },
-	[StatLogic.Stats.HighestPrimary] = { SPELL_STAT1_NAME:lower(), SPELL_STAT2_NAME:lower(), SPELL_STAT4_NAME:lower(), SPELL_STAT5_NAME:lower() },
-
-	[StatLogic.Stats.DefenseRating] = { "방어 숙련도" },
-	[StatLogic.Stats.Defense] = { DEFENSE:lower() },
-	[StatLogic.Stats.DodgeRating] = { "회피 숙련도", "회피" },
-	[StatLogic.Stats.BlockRating] = { "방패 막기 숙련도", "방패 막기" },
-	[StatLogic.Stats.ParryRating] = { "무기 막기 숙련도", "무기 막기" },
-
-	[StatLogic.Stats.SpellPower] = { "주문력" },
-	[StatLogic.Stats.GenericAttackPower] = { "전투력이" },
-	[StatLogic.Stats.AttackPower] = { "전투력이" },
-	[StatLogic.Stats.RangedAttackPower] = { "전투력이" },
-	[StatLogic.Stats.FeralAttackPower] = { "전투력이" },
-
-	[StatLogic.Stats.MeleeCritRating] = { "근접 치명타 적중도", "치명타 적중도", "치명타 및 극대화" },
-	[StatLogic.Stats.RangedCritRating] = { "원거리 치명타 적중도" },
-	[StatLogic.Stats.SpellCritRating] = { "주문 극대화 적중도", "주문의 극대화 적중도" },
-	[StatLogic.Stats.CritRating] = { "치명타 적중도", "치명타 및 극대화" },
-
-	[StatLogic.Stats.MeleeHitRating] = { "적중도", "적중" },
-	[StatLogic.Stats.RangedHitRating] = { "원거리 적중도" },
-	[StatLogic.Stats.SpellHitRating] = { "주문 적중도" },
-	[StatLogic.Stats.HitRating] = { "적중도", "적중" },
-
-	[StatLogic.Stats.ResilienceRating] = { "탄력도", "탄력" },
-	[StatLogic.Stats.PvpPowerRating] = { ITEM_MOD_PVP_POWER_SHORT:lower() },
-
-	[StatLogic.Stats.MeleeHasteRating] = { "공격 가속도", "가속", "가속도" },
-	[StatLogic.Stats.RangedHasteRating] = { "원거리 공격 가속도" },
-	[StatLogic.Stats.SpellHasteRating] = { "주문 시전 가속도" },
-	[StatLogic.Stats.HasteRating] = { "공격 가속도", "가속", "가속도" },
-
-	[StatLogic.Stats.ExpertiseRating] = { "숙련도", "숙련" },
-
-	[StatLogic.Stats.AllStats] = { SPELL_STATALL:lower() },
-	[StatLogic.Stats.Primary] = { "유용한 능력치" },
-
-	[StatLogic.Stats.ArmorPenetrationRating] = { "방어구 관통력" },	--armor penetration rating
-	[StatLogic.Stats.MasteryRating] = { "특화" },
-	[StatLogic.Stats.HighestSecondary] = { "특화", "공격 가속도", "가속", "가속도", "치명타 적중도", "치명타 및 극대화", },
-	[StatLogic.Stats.Armor] = { ARMOR:lower() },
-}
 -------------------------
 -- Added info patterns --
 -------------------------
@@ -277,11 +214,8 @@ L[StatLogic.Stats.MasteryRating] = STAT_MASTERY.." "..RATING
 
 -- Resources
 L[StatLogic.Stats.Health] = "생명력"
-S[StatLogic.Stats.Health] = "생명력"
 L[StatLogic.Stats.Mana] = "마나"
-S[StatLogic.Stats.Mana] = "마나"
 L[StatLogic.Stats.ManaRegen] = "마나 회복량"
-S[StatLogic.Stats.ManaRegen] = "MP5"
 
 local ManaRegenOutOfCombat = "마나 회복량 (비전투)"
 L[StatLogic.Stats.ManaRegenOutOfCombat] = ManaRegenOutOfCombat
@@ -290,16 +224,12 @@ if addon.tocversion < 40000 then
 else
 	L[StatLogic.Stats.ManaRegenNotCasting] = ManaRegenOutOfCombat
 end
-S[StatLogic.Stats.ManaRegenNotCasting] = "MP5(NC)"
 
 L[StatLogic.Stats.HealthRegen] = "생명력 재생"
-S[StatLogic.Stats.HealthRegen] = "HP5"
 L[StatLogic.Stats.HealthRegenOutOfCombat] = "생명력 재생 (비전투)"
-S[StatLogic.Stats.HealthRegenOutOfCombat] = "HP5(NC)"
 
 -- Physical Stats
 L[StatLogic.Stats.AttackPower] = "전투력"
-S[StatLogic.Stats.AttackPower] = "전투력"
 L[StatLogic.Stats.FeralAttackPower] = "야생 전투력"
 L[StatLogic.Stats.IgnoreArmor] = "방어도 무시"
 L[StatLogic.Stats.ArmorPenetration] = "방어도 관통력 합계"
@@ -321,7 +251,6 @@ L[StatLogic.Stats.HasteRating] = ITEM_MOD_HASTE_RATING_SHORT
 L[StatLogic.Stats.MeleeHit] = "적중률"
 L[StatLogic.Stats.MeleeHitRating] = "적중도"
 L[StatLogic.Stats.MeleeCrit] = "치명타율"
-S[StatLogic.Stats.MeleeCrit] = "치명타"
 L[StatLogic.Stats.MeleeCritRating] = "치명타율"
 L[StatLogic.Stats.MeleeHaste] = "공격 가속"
 L[StatLogic.Stats.MeleeHasteRating] = "공격 가속도"
@@ -330,13 +259,10 @@ L[StatLogic.Stats.WeaponSkill] = "무기 숙련"
 L[StatLogic.Stats.Expertise] = "숙련"
 L[StatLogic.Stats.ExpertiseRating] = "숙련 ".." "..RATING
 L[StatLogic.Stats.DodgeReduction] = "회피 무시"
-S[StatLogic.Stats.DodgeReduction] = "이후 회피 감소 감소"
 L[StatLogic.Stats.ParryReduction] = PARRY.." 무시"
-S[StatLogic.Stats.ParryReduction] = "이후 무기막기 감소"
 
 -- Ranged Stats
 L[StatLogic.Stats.RangedAttackPower] = "원거리 전투력"
-S[StatLogic.Stats.RangedAttackPower] = "원거리 전투력"
 L[StatLogic.Stats.RangedHit] = "원거리 적중률 합계"
 L[StatLogic.Stats.RangedHitRating] = "원거리 적중도 합계"
 L[StatLogic.Stats.RangedCrit] = "원거리 치명타율 합계"
@@ -347,9 +273,7 @@ L[StatLogic.Stats.RangedHasteRating] = "원거리 공격 가속도 합계"
 -- Spell Stats
 L[StatLogic.Stats.SpellPower] = STAT_SPELLPOWER
 L[StatLogic.Stats.SpellDamage] = "주문 공격력"
-S[StatLogic.Stats.SpellDamage] = "공격력"
 L[StatLogic.Stats.HealingPower] = "치유량"
-S[StatLogic.Stats.HealingPower] = "치유량"
 L[StatLogic.Stats.SpellPenetration] = "관통력"
 
 L[StatLogic.Stats.HolyDamage] = "신성 주문 공격력"
@@ -360,10 +284,8 @@ L[StatLogic.Stats.ShadowDamage] = "암흑 주문 공격력"
 L[StatLogic.Stats.ArcaneDamage] = "비전 주문 공격력"
 
 L[StatLogic.Stats.SpellHit] = "주문 적중율"
-S[StatLogic.Stats.SpellHit] = "주문 적중"
 L[StatLogic.Stats.SpellHitRating] = "주문 적중도"
 L[StatLogic.Stats.SpellCrit] = "주문 극대화율"
-S[StatLogic.Stats.SpellCrit] = "극대화"
 L[StatLogic.Stats.SpellCritRating] = "주문 극대화율"
 L[StatLogic.Stats.SpellHaste] = "주문 가속"
 L[StatLogic.Stats.SpellHasteRating] = "주문 가속도"
@@ -374,26 +296,21 @@ L[StatLogic.Stats.BonusArmor] = "방어도"
 
 L[StatLogic.Stats.Avoidance] = "회피량"
 L[StatLogic.Stats.Dodge] = "회피율"
-S[StatLogic.Stats.Dodge] = "회피"
 L[StatLogic.Stats.DodgeRating] = "회피율"
 L[StatLogic.Stats.Parry] = "무기 막기 확률"
-S[StatLogic.Stats.Parry] = "무막"
 L[StatLogic.Stats.ParryRating] = "무기 막기율"
 L[StatLogic.Stats.BlockChance] = "방패 막기 확률"
 L[StatLogic.Stats.BlockRating] = "방어율"
 L[StatLogic.Stats.BlockValue] = "피해 방어량"
-S[StatLogic.Stats.BlockValue] = "방어"
 L[StatLogic.Stats.Miss] = "공격 회피"
 
 L[StatLogic.Stats.Defense] = "방어 숙련"
 L[StatLogic.Stats.DefenseRating] = COMBAT_RATING_NAME2.." "..RATING COMBAT_RATING_NAME2 = "Defense Rating"
 L[StatLogic.Stats.CritAvoidance] = "치명타 공격 회피"
-S[StatLogic.Stats.CritAvoidance] = "이후 치명타"
 
 L[StatLogic.Stats.Resilience] = COMBAT_RATING_NAME15
 L[StatLogic.Stats.ResilienceRating] = "탄력도"
 L[StatLogic.Stats.CritDamageReduction] = "치명타 피해 감소"
-S[StatLogic.Stats.CritDamageReduction] = "가질 치명타 데미지"
 L[StatLogic.Stats.PvPDamageReduction] = "PvP Damage Reduction"
 L[StatLogic.Stats.PvpPower] = ITEM_MOD_PVP_POWER_SHORT
 L[StatLogic.Stats.PvpPowerRating] = ITEM_MOD_PVP_POWER_SHORT .. " " .. RATING
@@ -404,3 +321,25 @@ L[StatLogic.Stats.NatureResistance] = "자연 저항력"
 L[StatLogic.Stats.FrostResistance] = "냉기 저항력"
 L[StatLogic.Stats.ShadowResistance] = "암흑 저항력"
 L[StatLogic.Stats.ArcaneResistance] = "비전 저항력"
+
+local S = LibStub("AceLocale-3.0"):NewLocale("RatingBusterShort", "koKR")
+S[StatLogic.Stats.Health] = "생명력"
+S[StatLogic.Stats.Mana] = "마나"
+S[StatLogic.Stats.ManaRegen] = "MP5"
+S[StatLogic.Stats.ManaRegenNotCasting] = "MP5(NC)"
+S[StatLogic.Stats.HealthRegen] = "HP5"
+S[StatLogic.Stats.HealthRegenOutOfCombat] = "HP5(NC)"
+S[StatLogic.Stats.AttackPower] = "전투력"
+S[StatLogic.Stats.MeleeCrit] = "치명타"
+S[StatLogic.Stats.DodgeReduction] = "이후 회피 감소 감소"
+S[StatLogic.Stats.ParryReduction] = "이후 무기막기 감소"
+S[StatLogic.Stats.RangedAttackPower] = "원거리 전투력"
+S[StatLogic.Stats.SpellDamage] = "공격력"
+S[StatLogic.Stats.HealingPower] = "치유량"
+S[StatLogic.Stats.SpellHit] = "주문 적중"
+S[StatLogic.Stats.SpellCrit] = "극대화"
+S[StatLogic.Stats.Dodge] = "회피"
+S[StatLogic.Stats.Parry] = "무막"
+S[StatLogic.Stats.BlockValue] = "방어"
+S[StatLogic.Stats.CritAvoidance] = "이후 치명타"
+S[StatLogic.Stats.CritDamageReduction] = "가질 치명타 데미지"

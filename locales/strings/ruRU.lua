@@ -11,8 +11,6 @@ local _, addon = ...
 ---@type RatingBusterLocale
 local L = LibStub("AceLocale-3.0"):NewLocale("RatingBuster", "ruRU")
 if not L then return end
-addon.S = {}
-local S = addon.S
 local StatLogic = LibStub("StatLogic")
 -- This file is coded in UTF-8
 ----
@@ -188,67 +186,6 @@ L["Select the primary profile for use with the swap profile keybind. If spec pro
 L["Secondary Profile"] = "Secondary Profile"
 L["Select the secondary profile for use with the swap profile keybind. If spec profiles are enabled, this will instead use the Secondary Talents profile."] = "Select the secondary profile for use with the swap profile keybind. If spec profiles are enabled, this will instead use the Secondary Talents profile."
 
--- These patterns are used to reposition stat breakdowns.
--- They are not mandatory; if not present for a given stat,
--- the breakdown will simply appear after the number.
--- They will only ever position the breakdown further after the number; not before it.
--- E.g. default positioning:
---   "Strength +5 (10 AP)"
---   "+5 (10 AP) Strength"
--- If "strength" is added in statPatterns:
---   "Strength +5 (10 AP)"
---   "+5 Strength (10 AP)"
--- The strings are lowerecased and passed into string.find,
--- so you should escape the magic characters ^$()%.[]*+-? with a %
--- Use /rb debug to help with debugging stat patterns
-L["statPatterns"] = {
-	[StatLogic.Stats.Strength] = { "сила", "силу", "силе", "силы" },
-	[StatLogic.Stats.Agility] = { "ловкость", "ловкости" },
-	[StatLogic.Stats.Stamina] = { "выносливость", "выносливости" },
-	[StatLogic.Stats.Intellect] = { "интеллекту", "интеллект" },
-	[StatLogic.Stats.Spirit] = { "духу", "дух" },
-	[StatLogic.Stats.HighestPrimary] = { "сила", "силу", "силе", "силы", "ловкость", "ловкости", "интеллекту", "интеллект", "духу", "дух" },
-
-	[StatLogic.Stats.DefenseRating] = { "рейтинг защиты", "рейтингу защиты", "рейтинга защиты", "к защите" },
-	[StatLogic.Stats.Defense] = { DEFENSE:lower() },
-	[StatLogic.Stats.DodgeRating] = { "рейтинг уклонения", "рейтингу уклонения", "рейтинга уклонения", "эффективность уклонения", "уклонению" },
-	[StatLogic.Stats.BlockRating] = { "рейтинг блокирования щитом", "рейтинга блокирования щитом", "рейтингу блокирования щитом", "увеличение рейтинга блокирования щита на", "рейтинг блока", "рейтинга блока", "рейтингу блока", "блокированию" },
-	[StatLogic.Stats.ParryRating] = { "рейтинг парирования", "рейтинга парирования", "рейтингу парирования", "парированию" },
-
-	[StatLogic.Stats.SpellPower] = { "к силе заклинаний" },
-	[StatLogic.Stats.GenericAttackPower] = { "сила атаки", "силу атаки", "силы атаки", "силы вашей атаки", "к силе атаки" },
-	[StatLogic.Stats.AttackPower] = { "сила атаки", "силу атаки", "силы атаки", "силы вашей атаки", "к силе атаки" },
-	[StatLogic.Stats.RangedAttackPower] = { "сила атаки", "силу атаки", "силы атаки", "силы вашей атаки", "к силе атаки" },
-	[StatLogic.Stats.FeralAttackPower] = { "сила атаки", "силу атаки", "силы атаки", "силы вашей атаки", "к силе атаки" },
-
-	[StatLogic.Stats.MeleeCritRating] = { "рейтинг критического удара", "к рейтингу критического эффекта", "рейтингу критического удара", "рейтинга критического удара", "к показателю критического удара", "рейтинг крит. удара оруж. ближнего боя" },
-	[StatLogic.Stats.RangedCritRating] = { "к критическому удару в дальнем бою" },
-	[StatLogic.Stats.SpellCritRating] = { "рейтинг критического удара %(заклинания%)", "рейтингу критического удара %(заклинания%)", "рейтинга критического удара %(заклинания%)", "рейтинга критического удара заклинаниями", "рейтингу критического удара заклинаниями", "рейтинг критического удара заклинаниями", "критический удар %(заклинания%)" },
-	[StatLogic.Stats.CritRating] = { "рейтинг критического удара", "к рейтингу критического эффекта", "рейтингу критического удара", "рейтинга критического удара", "к показателю критического удара" },
-
-	[StatLogic.Stats.MeleeHitRating] = { "рейтинга нанесения удара ближнего боя", "рейтинг меткости", "рейтинга меткости", "рейтингу меткости", "меткости", "меткость" },
-	[StatLogic.Stats.RangedHitRating] = { "Рейтинг меткости (оруж. дальн. боя)" },
-	[StatLogic.Stats.SpellHitRating] = { "рейтинг меткости %(заклинания%)", "рейтингу меткости %(заклинания%)", "рейтинга меткости %(заклинания%)", "меткость %(заклинания%)", "рейтинга меткости заклинаний", "рейтингу меткости заклинаний" },
-	[StatLogic.Stats.HitRating] = { "рейтинг меткости", "рейтинга меткости", "рейтингу меткости", "меткости", "меткость" },
-
-	[StatLogic.Stats.ResilienceRating] = { "рейтинг устойчивости", "рейтингу устойчивости", "рейтинга устойчивости", "устойчивости" },
-	[StatLogic.Stats.PvpPowerRating] = { ITEM_MOD_PVP_POWER_SHORT:lower() },
-
-	[StatLogic.Stats.MeleeHasteRating] = { "рейтинг скорости", "рейтингу скорости", "рейтинга скорости", "скорости", "скорость" },
-	[StatLogic.Stats.RangedHasteRating] = { "рейтинг скорости дальнего боя", "рейтингу скорости дальнего боя", "рейтинга скорости дальнего боя" },
-	[StatLogic.Stats.SpellHasteRating] = { "рейтинг скорости %(заклинания%)", "рейтингу скорости %(заклинания%)", "рейтинга скорости %(заклинания%)", "скорости наложения заклинаний", "скорость наложения заклинаний" },
-	[StatLogic.Stats.HasteRating] = { "рейтинг скорости", "рейтингу скорости", "рейтинга скорости", "скорости", "скорость" },
-
-	[StatLogic.Stats.ExpertiseRating] = { "мастерства", "мастерству" },
-
-	[StatLogic.Stats.AllStats] = { SPELL_STATALL:lower() },
-	[StatLogic.Stats.Primary] = { "важная характеристика" },
-
-	[StatLogic.Stats.ArmorPenetrationRating] = { "рейтинг пробивания брони", "рейтингу пробивания брони", "рейтинга пробивания брони", "эффективность брони противника" },
-	[StatLogic.Stats.MasteryRating] = { "искусности", "искусность", "искусност" },
-	[StatLogic.Stats.HighestSecondary] = { "искусности", "искусность", "искусност", "рейтинг скорости", "рейтингу скорости", "рейтинга скорости", "скорости", "скорость", "рейтинг критического удара", "к рейтингу критического эффекта", "рейтингу критического удара", "рейтинга критического удара", "к показателю критического удара", },
-	[StatLogic.Stats.Armor] = { "броня", "брони", "броню", "броне" },
-}
 -------------------------
 -- Added info patterns --
 -------------------------
@@ -277,11 +214,8 @@ L[StatLogic.Stats.MasteryRating] = "Рейтинг искусности"
 
 -- Resources
 L[StatLogic.Stats.Health] = "Здоровье"
-S[StatLogic.Stats.Health] = "к здоровью"
 L[StatLogic.Stats.Mana] = "Мана"
-S[StatLogic.Stats.Mana] = "к мане"
 L[StatLogic.Stats.ManaRegen] = "Восполнение маны"
-S[StatLogic.Stats.ManaRegen] = "маны раз в 5 сек."
 
 local ManaRegenOutOfCombat = "Восполнения маны (вне боя)"
 L[StatLogic.Stats.ManaRegenOutOfCombat] = ManaRegenOutOfCombat
@@ -290,16 +224,12 @@ if addon.tocversion < 40000 then
 else
 	L[StatLogic.Stats.ManaRegenNotCasting] = ManaRegenOutOfCombat
 end
-S[StatLogic.Stats.ManaRegenNotCasting] = "маны раз в 5 сек. (вне каста)"
 
 L[StatLogic.Stats.HealthRegen] = "Восстановление здоровья"
-S[StatLogic.Stats.HealthRegen] = "здоровья раз в 5 сек."
 L[StatLogic.Stats.HealthRegenOutOfCombat] = "Восполнение здаровья (вне боя)"
-S[StatLogic.Stats.HealthRegenOutOfCombat] = "ХП5 (вне боя)"
 
 -- Physical Stats
 L[StatLogic.Stats.AttackPower] = "Сила атаки"
-S[StatLogic.Stats.AttackPower] = "к силе атаки"
 L[StatLogic.Stats.FeralAttackPower] = "Сила атаки в облике зверя"
 L[StatLogic.Stats.IgnoreArmor] = "Игнорирование брони"
 L[StatLogic.Stats.ArmorPenetration] = "Пробивание брони"
@@ -321,7 +251,6 @@ L[StatLogic.Stats.HasteRating] = ITEM_MOD_HASTE_RATING_SHORT
 L[StatLogic.Stats.MeleeHit] = "Вероятность попадания"
 L[StatLogic.Stats.MeleeHitRating] = "Рейтинг меткости"
 L[StatLogic.Stats.MeleeCrit] = "Вероятность крит. удара"
-S[StatLogic.Stats.MeleeCrit] = "к крит. удару"
 L[StatLogic.Stats.MeleeCritRating] = "Рейтинг крит. удара"
 L[StatLogic.Stats.MeleeHaste] = "Скорость"
 L[StatLogic.Stats.MeleeHasteRating] = "Рейтинг скорости"
@@ -330,13 +259,10 @@ L[StatLogic.Stats.WeaponSkill] = "Оружейный навык"
 L[StatLogic.Stats.Expertise] = "Мастерство"
 L[StatLogic.Stats.ExpertiseRating] = "Рейтинг мастерства"
 L[StatLogic.Stats.DodgeReduction] = "игнорирования уклонения"
-S[StatLogic.Stats.DodgeReduction] = "уклонения" -- Target's dodges/parrys against your attacks
 L[StatLogic.Stats.ParryReduction] = "игнорирования парирования"
-S[StatLogic.Stats.ParryReduction] = "парирования" -- Target's dodges/parrys against your attacks
 
 -- Ranged Stats
 L[StatLogic.Stats.RangedAttackPower] = "Сила атаки дальнего боя"
-S[StatLogic.Stats.RangedAttackPower] = "к силе атаки дальнего боя"
 L[StatLogic.Stats.RangedHit] = "Вероятность поподания в дальнем бою"
 L[StatLogic.Stats.RangedHitRating] = "Рейтинга меткости дальнего боя"
 L[StatLogic.Stats.RangedCrit] = "Вероятность крит. удара в дальнем бою"
@@ -346,11 +272,8 @@ L[StatLogic.Stats.RangedHasteRating] = "Рейтинг скорости даль
 
 -- Spell Stats
 L[StatLogic.Stats.SpellPower] = "Сила заклинаний"
-S[StatLogic.Stats.SpellPower] = "к силе заклинаний"
 L[StatLogic.Stats.SpellDamage] = "Урон от заклинаний"
-S[StatLogic.Stats.SpellDamage] = "к урону от заклинаний"
 L[StatLogic.Stats.HealingPower] = "Лечение"
-S[StatLogic.Stats.HealingPower] = "к лечению"
 L[StatLogic.Stats.SpellPenetration] = "Проникающая способность"
 
 L[StatLogic.Stats.HolyDamage] = "Урон от светлой магии"
@@ -361,10 +284,8 @@ L[StatLogic.Stats.ShadowDamage] = "Урон от темной магии"
 L[StatLogic.Stats.ArcaneDamage] = "Урон от тайной магии"
 
 L[StatLogic.Stats.SpellHit] = "Вероятность поподания заклинаниями"
-S[StatLogic.Stats.SpellHit] = "метк. закл."
 L[StatLogic.Stats.SpellHitRating] = "Рейтинг меткости заклинаний"
 L[StatLogic.Stats.SpellCrit] = "Вероятность крит. удара заклинаниями"
-S[StatLogic.Stats.SpellCrit] = "к крит. удару"
 L[StatLogic.Stats.SpellCritRating] = "Рейтинг крит. удара заклинаниями"
 L[StatLogic.Stats.SpellHaste] = "Скорость заклинаний"
 L[StatLogic.Stats.SpellHasteRating] = "Рейтинг скорости заклинаний"
@@ -375,26 +296,21 @@ L[StatLogic.Stats.BonusArmor] = "Броня"
 
 L[StatLogic.Stats.Avoidance] = "уклонения от удара"
 L[StatLogic.Stats.Dodge] = "Вероятность уклонения"
-S[StatLogic.Stats.Dodge] = "к уклонению"
 L[StatLogic.Stats.DodgeRating] = "Рейтинг уклонения"
 L[StatLogic.Stats.Parry] = "Вероятность парирования"
-S[StatLogic.Stats.Parry] = "к парированию"
 L[StatLogic.Stats.ParryRating] = "Рейтинг парирования"
 L[StatLogic.Stats.BlockChance] = "Вероятность блокирования"
 L[StatLogic.Stats.BlockRating] = "Рейтинг блокирования"
 L[StatLogic.Stats.BlockValue] = "Показатель блокирования"
-S[StatLogic.Stats.BlockValue] = "к показателю блокирования" -- Block value
 L[StatLogic.Stats.Miss] = "Miss"
 
 L[StatLogic.Stats.Defense] = "Защита"
 L[StatLogic.Stats.DefenseRating] = "Рейтинг защиты"
 L[StatLogic.Stats.CritAvoidance] = "Crit Avoidance"
-S[StatLogic.Stats.CritAvoidance] = "к получению крит. удара" -- Your chance to get critical hit from target
 
 L[StatLogic.Stats.Resilience] = COMBAT_RATING_NAME15
 L[StatLogic.Stats.ResilienceRating] = "устойчивости"
 L[StatLogic.Stats.CritDamageReduction] = "Понижение входящего урона от крит. ударов"
-S[StatLogic.Stats.CritDamageReduction] = "к получению крит. урона"
 L[StatLogic.Stats.PvPDamageReduction] = "PvP Damage Reduction"
 L[StatLogic.Stats.PvpPower] = ITEM_MOD_PVP_POWER_SHORT
 L[StatLogic.Stats.PvpPowerRating] = ITEM_MOD_PVP_POWER_SHORT .. " " .. RATING
@@ -405,3 +321,26 @@ L[StatLogic.Stats.NatureResistance] = "Сопротивление силам п�
 L[StatLogic.Stats.FrostResistance] = "Сопротивление магии льда"
 L[StatLogic.Stats.ShadowResistance] = "Сопротивление темной магии"
 L[StatLogic.Stats.ArcaneResistance] = "Сопротивление тайной магии"
+
+local S = LibStub("AceLocale-3.0"):NewLocale("RatingBusterShort", "ruRU")
+S[StatLogic.Stats.Health] = "к здоровью"
+S[StatLogic.Stats.Mana] = "к мане"
+S[StatLogic.Stats.ManaRegen] = "маны раз в 5 сек."
+S[StatLogic.Stats.ManaRegenNotCasting] = "маны раз в 5 сек. (вне каста)"
+S[StatLogic.Stats.HealthRegen] = "здоровья раз в 5 сек."
+S[StatLogic.Stats.HealthRegenOutOfCombat] = "ХП5 (вне боя)"
+S[StatLogic.Stats.AttackPower] = "к силе атаки"
+S[StatLogic.Stats.MeleeCrit] = "к крит. удару"
+S[StatLogic.Stats.DodgeReduction] = "уклонения" -- Target's dodges/parrys against your attacks
+S[StatLogic.Stats.ParryReduction] = "парирования" -- Target's dodges/parrys against your attacks
+S[StatLogic.Stats.RangedAttackPower] = "к силе атаки дальнего боя"
+S[StatLogic.Stats.SpellPower] = "к силе заклинаний"
+S[StatLogic.Stats.SpellDamage] = "к урону от заклинаний"
+S[StatLogic.Stats.HealingPower] = "к лечению"
+S[StatLogic.Stats.SpellHit] = "метк. закл."
+S[StatLogic.Stats.SpellCrit] = "к крит. удару"
+S[StatLogic.Stats.Dodge] = "к уклонению"
+S[StatLogic.Stats.Parry] = "к парированию"
+S[StatLogic.Stats.BlockValue] = "к показателю блокирования" -- Block value
+S[StatLogic.Stats.CritAvoidance] = "к получению крит. удара" -- Your chance to get critical hit from target
+S[StatLogic.Stats.CritDamageReduction] = "к получению крит. урона"
