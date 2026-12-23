@@ -9,7 +9,6 @@ local _, addon = ...
 ---@type RatingBusterLocale
 local L = LibStub("AceLocale-3.0"):NewLocale("RatingBuster", "zhCN")
 if not L then return end
-local S = addon.S
 local StatLogic = LibStub("StatLogic")
 ----
 -- This file is coded in UTF-8
@@ -214,11 +213,8 @@ L[StatLogic.Stats.MasteryRating] = STAT_MASTERY.." "..RATING
 
 -- Resources
 L[StatLogic.Stats.Health] = "生命值"
-S[StatLogic.Stats.Health] = "生命"
 L[StatLogic.Stats.Mana] = "法力值"
-S[StatLogic.Stats.Mana] = "法力"
 L[StatLogic.Stats.ManaRegen] = "法力回复"
-S[StatLogic.Stats.ManaRegen] = "施法回魔"
 
 local ManaRegenOutOfCombat = "法力回复 (非战斗)"
 L[StatLogic.Stats.ManaRegenOutOfCombat] = ManaRegenOutOfCombat
@@ -227,16 +223,12 @@ if addon.tocversion < 40000 then
 else
 	L[StatLogic.Stats.ManaRegenNotCasting] = ManaRegenOutOfCombat
 end
-S[StatLogic.Stats.ManaRegenNotCasting] = "精神回魔"
 
 L[StatLogic.Stats.HealthRegen] = "生命恢复"
-S[StatLogic.Stats.HealthRegen] = "回血"
 L[StatLogic.Stats.HealthRegenOutOfCombat] = "生命恢复 (非战斗)"
-S[StatLogic.Stats.HealthRegenOutOfCombat] = "回血(非战斗)"
 
 -- Physical Stats
 L[StatLogic.Stats.AttackPower] = "近战攻击强度"
-S[StatLogic.Stats.AttackPower] = "攻击强度"
 L[StatLogic.Stats.FeralAttackPower] = "野性"..ATTACK_POWER_TOOLTIP
 L[StatLogic.Stats.IgnoreArmor] = "忽略护甲"
 L[StatLogic.Stats.ArmorPenetration] = "护甲穿透"
@@ -258,7 +250,6 @@ L[StatLogic.Stats.HasteRating] = ITEM_MOD_HASTE_RATING_SHORT
 L[StatLogic.Stats.MeleeHit] = "物理命中几率"
 L[StatLogic.Stats.MeleeHitRating] = "命中等级"
 L[StatLogic.Stats.MeleeCrit] = "物理爆击几率"
-S[StatLogic.Stats.MeleeCrit] = "爆击"
 L[StatLogic.Stats.MeleeCritRating] = "爆击等级"
 L[StatLogic.Stats.MeleeHaste] = "急速"
 L[StatLogic.Stats.MeleeHasteRating] = "急速等级"
@@ -267,13 +258,10 @@ L[StatLogic.Stats.WeaponSkill] = "武器技能"
 L[StatLogic.Stats.Expertise] = "精准"
 L[StatLogic.Stats.ExpertiseRating] = "精准等级"
 L[StatLogic.Stats.DodgeReduction] = "防止被躲闪"
-S[StatLogic.Stats.DodgeReduction] = "被躲闪"
 L[StatLogic.Stats.ParryReduction] = "防止被招架"
-S[StatLogic.Stats.ParryReduction] = "被招架"
 
 -- Ranged Stats
 L[StatLogic.Stats.RangedAttackPower] = "远程攻击强度"
-S[StatLogic.Stats.RangedAttackPower] = "远攻强度"
 L[StatLogic.Stats.RangedHit] = "远程命中几率"
 L[StatLogic.Stats.RangedHitRating] = "远程命中等级"
 L[StatLogic.Stats.RangedCrit] = "远爆击几率"
@@ -284,9 +272,7 @@ L[StatLogic.Stats.RangedHasteRating] = "远程急速等级"
 -- Spell Stats
 L[StatLogic.Stats.SpellPower] = STAT_SPELLPOWER
 L[StatLogic.Stats.SpellDamage] = "法术伤害"
-S[StatLogic.Stats.SpellDamage] = "法伤"
 L[StatLogic.Stats.HealingPower] = "治疗"
-S[StatLogic.Stats.HealingPower] = "治疗"
 L[StatLogic.Stats.SpellPenetration] = "法术穿透"
 
 L[StatLogic.Stats.HolyDamage] = "神圣法术伤害"
@@ -297,10 +283,8 @@ L[StatLogic.Stats.ShadowDamage] = "暗影法术伤害"
 L[StatLogic.Stats.ArcaneDamage] = "奥术法术伤害"
 
 L[StatLogic.Stats.SpellHit] = "法术命中几率"
-S[StatLogic.Stats.SpellHit] = "Spell Hit"
 L[StatLogic.Stats.SpellHitRating] = "法术命中等级"
 L[StatLogic.Stats.SpellCrit] = "法术爆击几率"
-S[StatLogic.Stats.SpellCrit] = "法爆"
 L[StatLogic.Stats.SpellCritRating] = "法术爆击等级"
 L[StatLogic.Stats.SpellHaste] = "法术急速"
 L[StatLogic.Stats.SpellHasteRating] = "法术急速等级"
@@ -311,26 +295,21 @@ L[StatLogic.Stats.BonusArmor] = "护甲值"
 
 L[StatLogic.Stats.Avoidance] = "躲避"
 L[StatLogic.Stats.Dodge] = "躲闪几率"
-S[StatLogic.Stats.Dodge] = "躲闪"
 L[StatLogic.Stats.DodgeRating] = "躲闪等级"
 L[StatLogic.Stats.Parry] = "招架几率"
-S[StatLogic.Stats.Parry] = "招架"
 L[StatLogic.Stats.ParryRating] = "招架等级"
 L[StatLogic.Stats.BlockChance] = "格挡几率"
 L[StatLogic.Stats.BlockRating] = "格挡等级"
 L[StatLogic.Stats.BlockValue] = "格挡值"
-S[StatLogic.Stats.BlockValue] = "格挡值"
 L[StatLogic.Stats.Miss] = "物理命中躲闪"
 
 L[StatLogic.Stats.Defense] = "防御"
 L[StatLogic.Stats.DefenseRating] = COMBAT_RATING_NAME2.." "..RATING COMBAT_RATING_NAME2 = "Defense Rating"
 L[StatLogic.Stats.CritAvoidance] = "物理爆击躲闪"
-S[StatLogic.Stats.CritAvoidance] = "被致命一击"
 
 L[StatLogic.Stats.Resilience] = COMBAT_RATING_NAME15
 L[StatLogic.Stats.ResilienceRating] = "韧性"
 L[StatLogic.Stats.CritDamageReduction] = "爆击减伤"
-S[StatLogic.Stats.CritDamageReduction] = "致命一击伤害减免"
 L[StatLogic.Stats.PvPDamageReduction] = "PvP Damage Reduction"
 L[StatLogic.Stats.PvpPower] = ITEM_MOD_PVP_POWER_SHORT
 L[StatLogic.Stats.PvpPowerRating] = ITEM_MOD_PVP_POWER_SHORT .. " " .. RATING
@@ -341,3 +320,25 @@ L[StatLogic.Stats.NatureResistance] = "自然抗性"
 L[StatLogic.Stats.FrostResistance] = "冰霜抗性"
 L[StatLogic.Stats.ShadowResistance] = "暗影抗性"
 L[StatLogic.Stats.ArcaneResistance] = "奥术抗性"
+
+local S = LibStub("AceLocale-3.0"):NewLocale("RatingBusterShort", "zhCN")
+S[StatLogic.Stats.Health] = "生命"
+S[StatLogic.Stats.Mana] = "法力"
+S[StatLogic.Stats.ManaRegen] = "施法回魔"
+S[StatLogic.Stats.ManaRegenNotCasting] = "精神回魔"
+S[StatLogic.Stats.HealthRegen] = "回血"
+S[StatLogic.Stats.HealthRegenOutOfCombat] = "回血(非战斗)"
+S[StatLogic.Stats.AttackPower] = "攻击强度"
+S[StatLogic.Stats.MeleeCrit] = "爆击"
+S[StatLogic.Stats.DodgeReduction] = "被躲闪"
+S[StatLogic.Stats.ParryReduction] = "被招架"
+S[StatLogic.Stats.RangedAttackPower] = "远攻强度"
+S[StatLogic.Stats.SpellDamage] = "法伤"
+S[StatLogic.Stats.HealingPower] = "治疗"
+S[StatLogic.Stats.SpellHit] = "Spell Hit"
+S[StatLogic.Stats.SpellCrit] = "法爆"
+S[StatLogic.Stats.Dodge] = "躲闪"
+S[StatLogic.Stats.Parry] = "招架"
+S[StatLogic.Stats.BlockValue] = "格挡值"
+S[StatLogic.Stats.CritAvoidance] = "被致命一击"
+S[StatLogic.Stats.CritDamageReduction] = "致命一击伤害减免"

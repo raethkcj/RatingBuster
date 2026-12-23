@@ -11,7 +11,6 @@ local _, addon = ...
 ---@type RatingBusterLocale
 local L = LibStub("AceLocale-3.0"):NewLocale("RatingBuster", "frFR")
 if not L then return end
-local S = addon.S
 local StatLogic = LibStub("StatLogic")
 L["RatingBuster Options"] = "RatingBuster Options"
 ---------------------------
@@ -231,11 +230,8 @@ L[StatLogic.Stats.MasteryRating] = "Score de maîtrise"
 
 -- Resources
 L[StatLogic.Stats.Health] = "Points de vie"
-S[StatLogic.Stats.Health] = "PV"
 L[StatLogic.Stats.Mana] = "Points de mana"
-S[StatLogic.Stats.Mana] = "Mana"
 L[StatLogic.Stats.ManaRegen] = "Régén. mana (incantation)"
-S[StatLogic.Stats.ManaRegen] = "Mp5 (incantation)"
 
 local ManaRegenOutOfCombat = "Régén. mana (hors combat)"
 L[StatLogic.Stats.ManaRegenOutOfCombat] = ManaRegenOutOfCombat
@@ -244,16 +240,12 @@ if addon.tocversion < 40000 then
 else
 	L[StatLogic.Stats.ManaRegenNotCasting] = ManaRegenOutOfCombat
 end
-S[StatLogic.Stats.ManaRegenNotCasting] = "Mp5"
 
 L[StatLogic.Stats.HealthRegen] = "Régén. vie (combat)"
-S[StatLogic.Stats.HealthRegen] = "HP5"
 L[StatLogic.Stats.HealthRegenOutOfCombat] = "Régén. vie (hors combat)"
-S[StatLogic.Stats.HealthRegenOutOfCombat] = "Hp5 (hors combat)"
 
 -- Physical Stats
 L[StatLogic.Stats.AttackPower] = "Puissance d'attaque"
-S[StatLogic.Stats.AttackPower] = "PA"
 L[StatLogic.Stats.FeralAttackPower] = "Puissance d'attaque Farouche"
 L[StatLogic.Stats.IgnoreArmor] = "Armure ignorée"
 L[StatLogic.Stats.ArmorPenetration] = "Pénétration d'armure"
@@ -275,7 +267,6 @@ L[StatLogic.Stats.HasteRating] = ITEM_MOD_HASTE_RATING_SHORT
 L[StatLogic.Stats.MeleeHit] = "Toucher"
 L[StatLogic.Stats.MeleeHitRating] = "Score de toucher"
 L[StatLogic.Stats.MeleeCrit] = "Coups critiques"
-S[StatLogic.Stats.MeleeCrit] = "CC"
 L[StatLogic.Stats.MeleeCritRating] = "Score de coup critique"
 L[StatLogic.Stats.MeleeHaste] = "Hâte"
 L[StatLogic.Stats.MeleeHasteRating] = "Score de hâte"
@@ -284,13 +275,10 @@ L[StatLogic.Stats.WeaponSkill] = "Compétence d'arme"
 L[StatLogic.Stats.Expertise] = "Expertise"
 L[StatLogic.Stats.ExpertiseRating] = "Score d'Expertise"
 L[StatLogic.Stats.DodgeReduction] = "Diminution d'Esquive"
-S[StatLogic.Stats.DodgeReduction] = "esquivé"
 L[StatLogic.Stats.ParryReduction] = "Diminution de Parade"
-S[StatLogic.Stats.ParryReduction] = "paré"
 
 -- Ranged Stats
 L[StatLogic.Stats.RangedAttackPower] = "Puissance d'attaque à distance"
-S[StatLogic.Stats.RangedAttackPower] = "PA dist."
 L[StatLogic.Stats.RangedHit] = "Toucher à distance"
 L[StatLogic.Stats.RangedHitRating] = "Score de toucher à distance"
 L[StatLogic.Stats.RangedCrit] = "Critiques à distance"
@@ -301,9 +289,7 @@ L[StatLogic.Stats.RangedHasteRating] = "Score de hâte à distance"
 -- Spell Stats
 L[StatLogic.Stats.SpellPower] = STAT_SPELLPOWER
 L[StatLogic.Stats.SpellDamage] = "Dégâts des sorts"
-S[StatLogic.Stats.SpellDamage] = "dégâts"
 L[StatLogic.Stats.HealingPower] = "Puissance des soins"
-S[StatLogic.Stats.HealingPower] = "soins"
 L[StatLogic.Stats.SpellPenetration] = "Pénétration des sorts"
 
 L[StatLogic.Stats.HolyDamage] = "Dégâts des sorts du Sacré"
@@ -314,10 +300,8 @@ L[StatLogic.Stats.ShadowDamage] = "Dégâts des sorts d'Ombre"
 L[StatLogic.Stats.ArcaneDamage] = "Dégâts des sorts des Arcanes"
 
 L[StatLogic.Stats.SpellHit] = "Toucher des sorts"
-S[StatLogic.Stats.SpellHit] = "toucher sorts"
 L[StatLogic.Stats.SpellHitRating] = "Score de toucher des sorts"
 L[StatLogic.Stats.SpellCrit] = "Critiques des sorts"
-S[StatLogic.Stats.SpellCrit] = "CC sorts"
 L[StatLogic.Stats.SpellCritRating] = "Score de coup critique des sorts"
 L[StatLogic.Stats.SpellHaste] = "Hâte des sorts"
 L[StatLogic.Stats.SpellHasteRating] = "Score de hâte des sorts"
@@ -328,26 +312,21 @@ L[StatLogic.Stats.BonusArmor] = "Armure"
 
 L[StatLogic.Stats.Avoidance] = "Évitement"
 L[StatLogic.Stats.Dodge] = "Esquive"
-S[StatLogic.Stats.Dodge] = "esquive"
 L[StatLogic.Stats.DodgeRating] = "Score d'esquive"
 L[StatLogic.Stats.Parry] = "Parade"
-S[StatLogic.Stats.Parry] = "parer"
 L[StatLogic.Stats.ParryRating] = "Score de parade"
 L[StatLogic.Stats.BlockChance] = "Chances de bloquer"
 L[StatLogic.Stats.BlockRating] = "Score de blocage"
 L[StatLogic.Stats.BlockValue] = "Valeur de blocage"
-S[StatLogic.Stats.BlockValue] = "blocage"
 L[StatLogic.Stats.Miss] = "Évitement des coups"
 
 L[StatLogic.Stats.Defense] = "Défense"
 L[StatLogic.Stats.DefenseRating] = "Score de défense"
 L[StatLogic.Stats.CritAvoidance] = "Évitement des coups critiques"
-S[StatLogic.Stats.CritAvoidance] = "recevoir CC"
 
 L[StatLogic.Stats.Resilience] = COMBAT_RATING_NAME15
 L[StatLogic.Stats.ResilienceRating] = "Score de résilience"
 L[StatLogic.Stats.CritDamageReduction] = "Diminution des dégâts des coups critiques en mêlée"
-S[StatLogic.Stats.CritDamageReduction] = "dégâts CC"
 L[StatLogic.Stats.PvPDamageReduction] = "PvP Damage Reduction"
 L[StatLogic.Stats.PvpPower] = ITEM_MOD_PVP_POWER_SHORT
 L[StatLogic.Stats.PvpPowerRating] = ITEM_MOD_PVP_POWER_SHORT .. " " .. RATING
@@ -358,3 +337,25 @@ L[StatLogic.Stats.NatureResistance] = "Résistance à la Nature"
 L[StatLogic.Stats.FrostResistance] = "Résistance au Givre"
 L[StatLogic.Stats.ShadowResistance] = "Résistance à l'Ombre"
 L[StatLogic.Stats.ArcaneResistance] = "Résistance aux Arcanes"
+
+local S = LibStub("AceLocale-3.0"):NewLocale("RatingBusterShort", "frFR")
+S[StatLogic.Stats.Health] = "PV"
+S[StatLogic.Stats.Mana] = "Mana"
+S[StatLogic.Stats.ManaRegen] = "Mp5 (incantation)"
+S[StatLogic.Stats.ManaRegenNotCasting] = "Mp5"
+S[StatLogic.Stats.HealthRegen] = "HP5"
+S[StatLogic.Stats.HealthRegenOutOfCombat] = "Hp5 (hors combat)"
+S[StatLogic.Stats.AttackPower] = "PA"
+S[StatLogic.Stats.MeleeCrit] = "CC"
+S[StatLogic.Stats.DodgeReduction] = "esquivé"
+S[StatLogic.Stats.ParryReduction] = "paré"
+S[StatLogic.Stats.RangedAttackPower] = "PA dist."
+S[StatLogic.Stats.SpellDamage] = "dégâts"
+S[StatLogic.Stats.HealingPower] = "soins"
+S[StatLogic.Stats.SpellHit] = "toucher sorts"
+S[StatLogic.Stats.SpellCrit] = "CC sorts"
+S[StatLogic.Stats.Dodge] = "esquive"
+S[StatLogic.Stats.Parry] = "parer"
+S[StatLogic.Stats.BlockValue] = "blocage"
+S[StatLogic.Stats.CritAvoidance] = "recevoir CC"
+S[StatLogic.Stats.CritDamageReduction] = "dégâts CC"

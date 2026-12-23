@@ -10,7 +10,6 @@ local _, addon = ...
 ---@type RatingBusterLocale
 local L = LibStub("AceLocale-3.0"):NewLocale("RatingBuster", "esES")
 if not L then return end
-local S = addon.S
 local StatLogic = LibStub("StatLogic")
 ----
 -- This file is coded in UTF-8
@@ -215,11 +214,8 @@ L[StatLogic.Stats.MasteryRating] = RATING.." "..STAT_MASTERY
 
 -- Resources
 L[StatLogic.Stats.Health] = "Salud"
-S[StatLogic.Stats.Health] = "Vida"
 L[StatLogic.Stats.Mana] = "Mana"
-S[StatLogic.Stats.Mana] = "Mana"
 L[StatLogic.Stats.ManaRegen] = "Regen.Mana"
-S[StatLogic.Stats.ManaRegen] = "Mana/5sec"
 
 local ManaRegenOutOfCombat = "Regen.Mana (Out of Combat)"
 L[StatLogic.Stats.ManaRegenOutOfCombat] = ManaRegenOutOfCombat
@@ -228,16 +224,12 @@ if addon.tocversion < 40000 then
 else
 	L[StatLogic.Stats.ManaRegenNotCasting] = ManaRegenOutOfCombat
 end
-S[StatLogic.Stats.ManaRegenNotCasting] = "Mana/5sec(SL)"
 
 L[StatLogic.Stats.HealthRegen] = "Regen.Salud"
-S[StatLogic.Stats.HealthRegen] = "Vida/5sec"
 L[StatLogic.Stats.HealthRegenOutOfCombat] = "Regen.Salud (Out of Combat)"
-S[StatLogic.Stats.HealthRegenOutOfCombat] = "Vida/5sec(NC)"
 
 -- Physical Stats
 L[StatLogic.Stats.AttackPower] = "Poder Ataque"
-S[StatLogic.Stats.AttackPower] = "P.At"
 L[StatLogic.Stats.FeralAttackPower] = "Feral "..ATTACK_POWER_TOOLTIP
 L[StatLogic.Stats.IgnoreArmor] = "Ignorar armadura"
 L[StatLogic.Stats.ArmorPenetration] = "Penetracion Armadura"
@@ -259,7 +251,6 @@ L[StatLogic.Stats.HasteRating] = ITEM_MOD_HASTE_RATING_SHORT
 L[StatLogic.Stats.MeleeHit] = "Prob. Golpe"
 L[StatLogic.Stats.MeleeHitRating] = "Índice Golpe"
 L[StatLogic.Stats.MeleeCrit] = "prob. Critico"
-S[StatLogic.Stats.MeleeCrit] = "Crit"
 L[StatLogic.Stats.MeleeCritRating] = "Índice Critico"
 L[StatLogic.Stats.MeleeHaste] = "Velocidad"
 L[StatLogic.Stats.MeleeHasteRating] = "Índice Velocidad"
@@ -268,13 +259,10 @@ L[StatLogic.Stats.WeaponSkill] = "Habilidad Arma"
 L[StatLogic.Stats.Expertise] = "Pericia"
 L[StatLogic.Stats.ExpertiseRating] = "Pericia".." "..RATING
 L[StatLogic.Stats.DodgeReduction] = "Fallo Esquivar"
-S[StatLogic.Stats.DodgeReduction] = "Esquivado"
 L[StatLogic.Stats.ParryReduction] = "Fallo Parar"
-S[StatLogic.Stats.ParryReduction] = "Parado"
 
 -- Ranged Stats
 L[StatLogic.Stats.RangedAttackPower] = "P.Ataque Distancia"
-S[StatLogic.Stats.RangedAttackPower] = "P.At Dist"
 L[StatLogic.Stats.RangedHit] = "Prob. Golpe a Distancia"
 L[StatLogic.Stats.RangedHitRating] = "Indice Golpe a Distancia"
 L[StatLogic.Stats.RangedCrit] = "Prob. Critico a Distancia"
@@ -285,9 +273,7 @@ L[StatLogic.Stats.RangedHasteRating] = PLAYERSTAT_RANGED_COMBAT.." Haste "..RATI
 -- Spell Stats
 L[StatLogic.Stats.SpellPower] = STAT_SPELLPOWER
 L[StatLogic.Stats.SpellDamage] = "Daño Hech."
-S[StatLogic.Stats.SpellDamage] = "Daño"
 L[StatLogic.Stats.HealingPower] = "Sanacion"
-S[StatLogic.Stats.HealingPower] = "Sanacion"
 L[StatLogic.Stats.SpellPenetration] = "Penetracion"
 
 L[StatLogic.Stats.HolyDamage] = "Daño Hech. Sagrado"
@@ -298,10 +284,8 @@ L[StatLogic.Stats.ShadowDamage] = "Daño Hech. Sombras"
 L[StatLogic.Stats.ArcaneDamage] = "Daño Hech. Arcano"
 
 L[StatLogic.Stats.SpellHit] = "Prob. Golpe Hech."
-S[StatLogic.Stats.SpellHit] = "Golpe Hech."
 L[StatLogic.Stats.SpellHitRating] = "Golpe Hech."
 L[StatLogic.Stats.SpellCrit] = "Prob. Critico Hech."
-S[StatLogic.Stats.SpellCrit] = "Crit hechizos"
 L[StatLogic.Stats.SpellCritRating] = "Índice Critico Hech."
 L[StatLogic.Stats.SpellHaste] = "Velocidad Hech."
 L[StatLogic.Stats.SpellHasteRating] = "Índice Velocidad Hech."
@@ -312,26 +296,21 @@ L[StatLogic.Stats.BonusArmor] = "Armadura"
 
 L[StatLogic.Stats.Avoidance] = "Elusion"
 L[StatLogic.Stats.Dodge] = "Prob. Esquivar"
-S[StatLogic.Stats.Dodge] = "Esquivar"
 L[StatLogic.Stats.DodgeRating] = "Índice Esquivar"
 L[StatLogic.Stats.Parry] = "Prob. Parar"
-S[StatLogic.Stats.Parry] = "Parada"
 L[StatLogic.Stats.ParryRating] = "Índice Parar"
 L[StatLogic.Stats.BlockChance] = "Prob Bloqueo"
 L[StatLogic.Stats.BlockRating] = "Índice Bloquear"
 L[StatLogic.Stats.BlockValue] = "Valor Bloqueo"
-S[StatLogic.Stats.BlockValue] = "Bloqueo"
 L[StatLogic.Stats.Miss] = "Elusion golpe"
 
 L[StatLogic.Stats.Defense] = "Defensa"
 L[StatLogic.Stats.DefenseRating] = COMBAT_RATING_NAME2.." "..RATING COMBAT_RATING_NAME2 = "Defense Rating"
 L[StatLogic.Stats.CritAvoidance] = "Elusion Critico"
-S[StatLogic.Stats.CritAvoidance] = "recibir Crit"
 
 L[StatLogic.Stats.Resilience] = COMBAT_RATING_NAME15
 L[StatLogic.Stats.ResilienceRating] = "Temple"
 L[StatLogic.Stats.CritDamageReduction] = "Crit Damage Reduction"
-S[StatLogic.Stats.CritDamageReduction] = "Daño crit recib"
 L[StatLogic.Stats.PvPDamageReduction] = "PvP Damage Reduction"
 L[StatLogic.Stats.PvpPower] = ITEM_MOD_PVP_POWER_SHORT
 L[StatLogic.Stats.PvpPowerRating] = ITEM_MOD_PVP_POWER_SHORT .. " " .. RATING
@@ -342,3 +321,25 @@ L[StatLogic.Stats.NatureResistance] = "Resist. Naturaleza"
 L[StatLogic.Stats.FrostResistance] = "Resist. Frio"
 L[StatLogic.Stats.ShadowResistance] = "Resist. Sombras"
 L[StatLogic.Stats.ArcaneResistance] = "Resist. Arcana"
+
+local S = LibStub("AceLocale-3.0"):NewLocale("RatingBusterShort", "esES")
+S[StatLogic.Stats.Health] = "Vida"
+S[StatLogic.Stats.Mana] = "Mana"
+S[StatLogic.Stats.ManaRegen] = "Mana/5sec"
+S[StatLogic.Stats.ManaRegenNotCasting] = "Mana/5sec(SL)"
+S[StatLogic.Stats.HealthRegen] = "Vida/5sec"
+S[StatLogic.Stats.HealthRegenOutOfCombat] = "Vida/5sec(NC)"
+S[StatLogic.Stats.AttackPower] = "P.At"
+S[StatLogic.Stats.MeleeCrit] = "Crit"
+S[StatLogic.Stats.DodgeReduction] = "Esquivado"
+S[StatLogic.Stats.ParryReduction] = "Parado"
+S[StatLogic.Stats.RangedAttackPower] = "P.At Dist"
+S[StatLogic.Stats.SpellDamage] = "Daño"
+S[StatLogic.Stats.HealingPower] = "Sanacion"
+S[StatLogic.Stats.SpellHit] = "Golpe Hech."
+S[StatLogic.Stats.SpellCrit] = "Crit hechizos"
+S[StatLogic.Stats.Dodge] = "Esquivar"
+S[StatLogic.Stats.Parry] = "Parada"
+S[StatLogic.Stats.BlockValue] = "Bloqueo"
+S[StatLogic.Stats.CritAvoidance] = "recibir Crit"
+S[StatLogic.Stats.CritDamageReduction] = "Daño crit recib"
