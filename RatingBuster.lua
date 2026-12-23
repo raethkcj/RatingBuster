@@ -2483,7 +2483,7 @@ end
 ---@param endPosition integer
 ---@return integer
 local function getBreakdownPosition(text, stat, startPosition, endPosition)
-	local patterns = L["statPatterns"][stat]
+	local patterns = addon.P[stat]
 	if patterns then
 		local lowerText = text:utf8lower()
 		for _, pattern in ipairs(patterns) do
