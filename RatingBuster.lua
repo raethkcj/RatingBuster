@@ -31,7 +31,7 @@ local cache = setmetatable({}, {
 ---------------------
 local _
 local playerLevel
-local db -- Initialized in :OnInitialize()
+local db -- Initialized after SPELLS_CHANGED once the talent cache is ready
 
 -- Localize globals
 local pairs = pairs
@@ -3405,7 +3405,7 @@ local function RemoveFontString(fontString)
 end
 
 local function RemoveBlizzardItemComparisons(tooltip)
-	if not tooltip or not db.global.hideBlizzardComparisons then return end
+	if not tooltip or not db or not db.global.hideBlizzardComparisons then return end
 
 	for _, shoppingTooltip in pairs(tooltip.shoppingTooltips) do
 		local tipTextLeft = shoppingTooltip:GetName().."TextLeft"
