@@ -2558,6 +2558,40 @@ function RatingBuster:ProcessLine(text, link, color, statModContext)
 	return text
 end
 
+local statFormat = "%%%s.%df"
+
+---@param statID Stat|"Spell"|"Decimal"|"Percent"
+---@param value number
+---@param signed boolean?
+---@return string?
+function addon.FormatRoundedStat(statID, value, signed)
+	local sign = signed and "+" or ""
+	local text
+	if type(statID) == "table" and statID.isPercent or statID == "Spell" then
+		if floor(abs(value) * 100 + 0.5) > 0 then
+			local format = statFormat:format(sign, 2)
+			text = format:format(value):gsub("(%.%d-)0+$", "%1"):trim(".") .. "%"
+		end
+	elseif statID == "Percent" then
+		if floor(abs(value) * 100 + 0.5) > 0 then
+			local format = statFormat:format(sign, 2)
+			text = format:format(value):gsub("(%.%d-)0+$", "%1"):trim(".") .. "%"
+		end
+	else
+		if floor(abs(value) * 10 + 0.5) > 0 then
+			local format = statFormat:format(sign, 1)
+			text = format:format(value):gsub("(%.%d-)0+$", "%1"):trim(".")
+		elseif floor(abs(value) + 0.5) > 0 then
+			local format = statFormat:format(sign, 0)
+			text = format:format(value)
+		else
+			-- Effect is too small to show
+			return
+		end
+	end
+	return text
+end
+
 ---@param breakdownStats StatTable
 ---@return string
 function RatingBuster:GetBreakdownText(breakdownStats)
