@@ -3478,6 +3478,7 @@ local HIGHLIGHT_FONT_COLOR_CODE = HIGHLIGHT_FONT_COLOR_CODE -- "|cffffffff" Whit
 local RED_FONT_COLOR_CODE = RED_FONT_COLOR_CODE -- "|cffffffff" White
 local FONT_COLOR_CODE_CLOSE = FONT_COLOR_CODE_CLOSE -- "|r"
 local function colorNum(text, num)
+	if not num then return end
 	if num > 0 then
 		return GREEN_FONT_COLOR_CODE..text..FONT_COLOR_CODE_CLOSE
 	elseif num < 0 then
@@ -4798,7 +4799,6 @@ function RatingBuster:StatSummary(tooltip, lines, link, statModContext)
 	output.numLines = numLines
 	for _, t in ipairs(summary) do
 		local stat, s, d1, d2 = t.stat, t.sum, t.diff1, t.diff2
-		local isPercent = stat.isPercent
 		local right, left
 		local skip
 		if not showZeroValueStat then
@@ -4808,93 +4808,43 @@ function RatingBuster:StatSummary(tooltip, lines, link, statModContext)
 		end
 		if not skip then
 			if calcSum and calcDiff then
-				local d = ((not s) or ((s - floor(s)) == 0)) and ((not d1) or ((d1 - floor(d1)) == 0)) and ((not d2) or ((d2 - floor(d2)) == 0)) and not isPercent
 				if s then
-					if d then
-						s = ("%d"):format(s)
-					elseif isPercent then
-						s = ("%.2f%%"):format(s)
-					else
-						s = ("%.1f"):format(s)
-					end
+					local statText = addon.FormatRoundedStat(stat, s)
 					if d1 then
-						if d then
-							d1 = colorNum(("%+d"):format(d1), d1)
-						elseif isPercent then
-							d1 = colorNum(("%+.2f%%"):format(d1), d1)
-						else
-							d1 = colorNum(("%+.1f"):format(d1), d1)
-						end
+						local diffText1 = colorNum(addon.FormatRoundedStat(stat, d1, true), d1)
 						if d2 then
-							if d then
-								d2 = colorNum(("%+d"):format(d2), d2)
-							elseif isPercent then
-								d2 = colorNum(("%+.2f%%"):format(d2), d2)
-							else
-								d2 = colorNum(("%+.1f"):format(d2), d2)
-							end
-							right = ("%s (%s||%s)"):format(s, d1, d2)
+							local diffText2 = colorNum(addon.FormatRoundedStat(stat, d2, true), d2)
+							right = ("%s (%s||%s)"):format(statText, diffText1, diffText2)
 						else
-							right = ("%s (%s)"):format(s, d1)
+							right = ("%s (%s)"):format(statText, diffText1)
 						end
 					else
-						right = s
+						right = statText
 					end
 				else
 					if d1 then
-						if d then
-							d1 = colorNum(("%+d"):format(d1), d1)
-						elseif isPercent then
-							d1 = colorNum(("%+.2f%%"):format(d1), d1)
-						else
-							d1 = colorNum(("%+.1f"):format(d1), d1)
-						end
+						local diffText1 = colorNum(addon.FormatRoundedStat(stat, d1, true), d1)
 						if d2 then
-							if d then
-								d2 = colorNum(("%+d"):format(d2), d2)
-							elseif isPercent then
-								d2 = colorNum(("%+.2f%%"):format(d2), d2)
-							else
-								d2 = colorNum(("%+.1f"):format(d2), d2)
-							end
-							right = ("(%s||%s)"):format(d1, d2)
+							local diffText2 = colorNum(addon.FormatRoundedStat(stat, d2, true), d2)
+							right = ("(%s||%s)"):format(diffText1, diffText2)
 						else
-							right = ("(%s)"):format(d1)
+							right = ("(%s)"):format(diffText1)
 						end
 					end
 				end
 			elseif calcSum then
 				if s then
-					if (s - floor(s)) == 0 then
-						s = ("%d"):format(s)
-					elseif isPercent then
-						s = ("%.2f%%"):format(s)
-					else
-						s = ("%.1f"):format(s)
-					end
-					right = s
+					local statText = addon.FormatRoundedStat(stat, s)
+					right = statText
 				end
 			elseif calcDiff then
-				local d = ((not d1) or (d1 - floor(d1)) == 0) and ((not d2) or ((d2 - floor(d2)) == 0))
 				if d1 then
-					if d then
-						d1 = colorNum(("%+d"):format(d1), d1)
-					elseif isPercent then
-						d1 = colorNum(("%+.2f%%"):format(d1), d1)
-					else
-						d1 = colorNum(("%+.1f"):format(d1), d1)
-					end
+					local diffText1 = colorNum(addon.FormatRoundedStat(stat, d1, true), d1)
 					if d2 then
-						if d then
-							d2 = colorNum(("%+d"):format(d2), d2)
-						elseif isPercent then
-							d2 = colorNum(("%+.2f%%"):format(d2), d2)
-						else
-							d2 = colorNum(("%+.1f"):format(d2), d2)
-						end
-						right = ("%s||%s"):format(d1, d2)
+						local diffText2 = addon.FormatRoundedStat(stat, d2, true)
+						right = ("%s||%s"):format(diffText1, diffText2)
 					else
-						right = d1
+						right = diffText1
 					end
 				end
 			end
