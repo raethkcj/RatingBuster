@@ -4809,11 +4809,11 @@ function RatingBuster:StatSummary(tooltip, lines, link, statModContext)
 		if not skip then
 			if calcSum and calcDiff then
 				if s then
-					local statText = addon.FormatRoundedStat(stat, s)
+					local statText = addon.FormatRoundedStat(stat, s) or "0"
 					if d1 then
-						local diffText1 = colorNum(addon.FormatRoundedStat(stat, d1, true), d1)
+						local diffText1 = colorNum(addon.FormatRoundedStat(stat, d1, true) or "0", d1)
 						if d2 then
-							local diffText2 = colorNum(addon.FormatRoundedStat(stat, d2, true), d2)
+							local diffText2 = colorNum(addon.FormatRoundedStat(stat, d2, true) or "0", d2)
 							right = ("%s (%s||%s)"):format(statText, diffText1, diffText2)
 						else
 							right = ("%s (%s)"):format(statText, diffText1)
@@ -4823,9 +4823,9 @@ function RatingBuster:StatSummary(tooltip, lines, link, statModContext)
 					end
 				else
 					if d1 then
-						local diffText1 = colorNum(addon.FormatRoundedStat(stat, d1, true), d1)
+						local diffText1 = colorNum(addon.FormatRoundedStat(stat, d1, true) or "0", d1)
 						if d2 then
-							local diffText2 = colorNum(addon.FormatRoundedStat(stat, d2, true), d2)
+							local diffText2 = colorNum(addon.FormatRoundedStat(stat, d2, true) or "0", d2)
 							right = ("(%s||%s)"):format(diffText1, diffText2)
 						else
 							right = ("(%s)"):format(diffText1)
@@ -4839,9 +4839,9 @@ function RatingBuster:StatSummary(tooltip, lines, link, statModContext)
 				end
 			elseif calcDiff then
 				if d1 then
-					local diffText1 = colorNum(addon.FormatRoundedStat(stat, d1, true), d1)
+					local diffText1 = colorNum(addon.FormatRoundedStat(stat, d1, true) or "0", d1)
 					if d2 then
-						local diffText2 = addon.FormatRoundedStat(stat, d2, true)
+						local diffText2 = colorNum(addon.FormatRoundedStat(stat, d2, true) or "0", d2)
 						right = ("%s||%s"):format(diffText1, diffText2)
 					else
 						right = diffText1
