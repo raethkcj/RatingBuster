@@ -1,6 +1,8 @@
-<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
-..\FrameXML\UI.xsd">
-
+<Ui
+	xmlns="http://www.blizzard.com/wow/ui/"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.blizzard.com/wow/ui"
+>
 	<!-- Skip externals in local checkout -->
 	<!--@non-debug@
 		<Include file="libs\AceLocale-3.0\AceLocale-3.0.xml"/>
@@ -15,5 +17,4 @@
 		<Include file="libs\AceConfig-3.0\AceConfig-3.0.xml"/>
 		<Include file="libs\LibDualSpec-1.0\LibDualSpec-1.0.lua"/>
 	@end-non-debug@-->
-
 </Ui>

@@ -3,8 +3,6 @@ local _, addon = ...
 ---@type RatingBusterLocale
 local L = LibStub("AceLocale-3.0"):NewLocale("RatingBuster", "itIT")
 if not L then return end
-addon.S = {}
-local S = addon.S
 local StatLogic = LibStub("StatLogic")
 
 L["RatingBuster Options"] = "RatingBuster Options"
@@ -176,67 +174,6 @@ L["Select the primary profile for use with the swap profile keybind. If spec pro
 L["Secondary Profile"] = "Secondary Profile"
 L["Select the secondary profile for use with the swap profile keybind. If spec profiles are enabled, this will instead use the Secondary Talents profile."] = "Select the secondary profile for use with the swap profile keybind. If spec profiles are enabled, this will instead use the Secondary Talents profile."
 
--- These patterns are used to reposition stat breakdowns.
--- They are not mandatory; if not present for a given stat,
--- the breakdown will simply appear after the number.
--- They will only ever position the breakdown further after the number; not before it.
--- E.g. default positioning:
---   "Strength +5 (10 AP)"
---   "+5 (10 AP) Strength"
--- If "strength" is added in statPatterns:
---   "Strength +5 (10 AP)"
---   "+5 Strength (10 AP)"
--- The strings are lowerecased and passed into string.find,
--- so you should escape the magic characters ^$()%.[]*+-? with a %
--- Use /rb debug to help with debugging stat patterns
-L["statPatterns"] = {
-	[StatLogic.Stats.Strength] = { SPELL_STAT1_NAME:lower() },
-	[StatLogic.Stats.Agility] = { SPELL_STAT2_NAME:lower() },
-	[StatLogic.Stats.Stamina] = { SPELL_STAT3_NAME:lower() },
-	[StatLogic.Stats.Intellect] = { SPELL_STAT4_NAME:lower() },
-	[StatLogic.Stats.Spirit] = { SPELL_STAT5_NAME:lower() },
-	[StatLogic.Stats.HighestPrimary] = { SPELL_STAT1_NAME:lower(), SPELL_STAT2_NAME:lower(), SPELL_STAT4_NAME:lower(), SPELL_STAT5_NAME:lower() },
-
-	[StatLogic.Stats.DefenseRating] = { "defense rating" },
-	[StatLogic.Stats.Defense] = { DEFENSE:lower() },
-	[StatLogic.Stats.DodgeRating] = { "dodge rating", "dodge" },
-	[StatLogic.Stats.BlockRating] = { "block rating", "block" },
-	[StatLogic.Stats.ParryRating] = { "parry rating", "parry" },
-
-	[StatLogic.Stats.SpellPower] = { "spell power" },
-	[StatLogic.Stats.GenericAttackPower] = { "attack power" },
-	[StatLogic.Stats.AttackPower] = { "attack power" },
-	[StatLogic.Stats.RangedAttackPower] = { "attack power" },
-	[StatLogic.Stats.FeralAttackPower] = { "attack power" },
-
-	[StatLogic.Stats.MeleeCritRating] = { "critical strike", "critical hit rating", "critical rating", "crit rating", "crit" },
-	[StatLogic.Stats.RangedCritRating] = { "ranged critical strike", "ranged critical hit rating", "ranged critical rating", "ranged crit rating" },
-	[StatLogic.Stats.SpellCritRating] = { "spell critical strike rating", "spell critical hit rating", "spell critical rating", "spell crit rating", "spell critical" },
-	[StatLogic.Stats.CritRating] = { "critical strike", "critical hit rating", "critical rating", "crit rating", "crit" },
-
-	[StatLogic.Stats.MeleeHitRating] = { "hit rating", "hit" },
-	[StatLogic.Stats.RangedHitRating] = { "ranged hit rating" },
-	[StatLogic.Stats.SpellHitRating] = { "spell hit rating" },
-	[StatLogic.Stats.HitRating] = { "hit rating", "hit" },
-
-	[StatLogic.Stats.ResilienceRating] = { "resilience" },
-	[StatLogic.Stats.PvpPowerRating] = { ITEM_MOD_PVP_POWER_SHORT:lower() },
-
-	[StatLogic.Stats.MeleeHasteRating] = { "haste rating", "haste" },
-	[StatLogic.Stats.RangedHasteRating] = { "ranged haste rating" },
-	[StatLogic.Stats.SpellHasteRating] = { "spell haste rating" },
-	[StatLogic.Stats.HasteRating] = { "haste rating", "haste" },
-
-	[StatLogic.Stats.ExpertiseRating] = { "expertise" },
-
-	[StatLogic.Stats.AllStats] = { SPELL_STATALL:lower() },
-	[StatLogic.Stats.Primary] = { "useful stat" },
-
-	[StatLogic.Stats.ArmorPenetrationRating] = { "armor penetration" },
-	[StatLogic.Stats.MasteryRating] = { "mastery rating", "mastery" },
-	[StatLogic.Stats.HighestSecondary] = { "mastery rating", "mastery", "haste rating", "haste", "critical strike", "critical hit rating", "critical rating", "crit rating", "crit", },
-	[StatLogic.Stats.Armor] = { ARMOR:lower() },
-}
 -------------------------
 -- Added info patterns --
 -------------------------
@@ -265,11 +202,8 @@ L[StatLogic.Stats.MasteryRating] = STAT_MASTERY.." "..RATING
 
 -- Resources
 L[StatLogic.Stats.Health] = HEALTH
-S[StatLogic.Stats.Health] = "HP"
 L[StatLogic.Stats.Mana] = MANA
-S[StatLogic.Stats.Mana] = "MP"
 L[StatLogic.Stats.ManaRegen] = "Mana Regen"
-S[StatLogic.Stats.ManaRegen] = "MP5"
 
 local ManaRegenOutOfCombat = "Mana Regen (Out of Combat)"
 L[StatLogic.Stats.ManaRegenOutOfCombat] = ManaRegenOutOfCombat
@@ -278,16 +212,12 @@ if addon.tocversion < 40000 then
 else
 	L[StatLogic.Stats.ManaRegenNotCasting] = ManaRegenOutOfCombat
 end
-S[StatLogic.Stats.ManaRegenNotCasting] = "MP5(NC)"
 
 L[StatLogic.Stats.HealthRegen] = "Health Regen"
-S[StatLogic.Stats.HealthRegen] = "HP5"
 L[StatLogic.Stats.HealthRegenOutOfCombat] = "Health Regen (Out of Combat)"
-S[StatLogic.Stats.HealthRegenOutOfCombat] = "HP5(NC)"
 
 -- Physical Stats
 L[StatLogic.Stats.AttackPower] = ATTACK_POWER_TOOLTIP
-S[StatLogic.Stats.AttackPower] = "AP"
 L[StatLogic.Stats.FeralAttackPower] = "Feral "..ATTACK_POWER_TOOLTIP
 L[StatLogic.Stats.IgnoreArmor] = "Ignore Armor"
 L[StatLogic.Stats.ArmorPenetration] = "Armor Penetration"
@@ -309,7 +239,6 @@ L[StatLogic.Stats.HasteRating] = ITEM_MOD_HASTE_RATING_SHORT
 L[StatLogic.Stats.MeleeHit] = STAT_HIT_CHANCE
 L[StatLogic.Stats.MeleeHitRating] = COMBAT_RATING_NAME6 -- COMBAT_RATING_NAME6 = "Hit Rating"
 L[StatLogic.Stats.MeleeCrit] = MELEE_CRIT_CHANCE -- MELEE_CRIT_CHANCE = "Crit Chance"
-S[StatLogic.Stats.MeleeCrit] = "Crit"
 L[StatLogic.Stats.MeleeCritRating] = COMBAT_RATING_NAME9 -- COMBAT_RATING_NAME9 = "Crit Rating"
 L[StatLogic.Stats.MeleeHaste] = STAT_HASTE
 L[StatLogic.Stats.MeleeHasteRating] = STAT_HASTE.." "..RATING
@@ -322,7 +251,6 @@ L[StatLogic.Stats.ParryReduction] = PARRY.." Reduction"
 
 -- Ranged Stats
 L[StatLogic.Stats.RangedAttackPower] = RANGED_ATTACK_POWER
-S[StatLogic.Stats.RangedAttackPower] = "RAP"
 L[StatLogic.Stats.RangedHit] = PLAYERSTAT_RANGED_COMBAT.." "..STAT_HIT_CHANCE
 L[StatLogic.Stats.RangedHitRating] = PLAYERSTAT_RANGED_COMBAT.." "..COMBAT_RATING_NAME6 -- PLAYERSTAT_RANGED_COMBAT = "Ranged"
 L[StatLogic.Stats.RangedCrit] = PLAYERSTAT_RANGED_COMBAT.." "..MELEE_CRIT_CHANCE
@@ -333,9 +261,7 @@ L[StatLogic.Stats.RangedHasteRating] = PLAYERSTAT_RANGED_COMBAT.." "..STAT_HASTE
 -- Spell Stats
 L[StatLogic.Stats.SpellPower] = STAT_SPELLPOWER
 L[StatLogic.Stats.SpellDamage] = STAT_SPELLDAMAGE
-S[StatLogic.Stats.SpellDamage] = "Spell Dmg"
 L[StatLogic.Stats.HealingPower] = "Healing" -- STAT_SPELL_HEALING
-S[StatLogic.Stats.HealingPower] = "Heal"
 L[StatLogic.Stats.SpellPenetration] = PLAYERSTAT_SPELL_COMBAT.." "..SPELL_PENETRATION
 
 L[StatLogic.Stats.HolyDamage] = SPELL_SCHOOL1_CAP.." "..DAMAGE
@@ -346,10 +272,8 @@ L[StatLogic.Stats.ShadowDamage] = SPELL_SCHOOL5_CAP.." "..DAMAGE
 L[StatLogic.Stats.ArcaneDamage] = SPELL_SCHOOL6_CAP.." "..DAMAGE
 
 L[StatLogic.Stats.SpellHit] = PLAYERSTAT_SPELL_COMBAT.." "..STAT_HIT_CHANCE
-S[StatLogic.Stats.SpellHit] = "Spell Hit"
 L[StatLogic.Stats.SpellHitRating] = PLAYERSTAT_SPELL_COMBAT.." "..COMBAT_RATING_NAME6 -- PLAYERSTAT_SPELL_COMBAT = "Spell"
 L[StatLogic.Stats.SpellCrit] = PLAYERSTAT_SPELL_COMBAT.." "..MELEE_CRIT_CHANCE
-S[StatLogic.Stats.SpellCrit] = "Spell Crit"
 L[StatLogic.Stats.SpellCritRating] = PLAYERSTAT_SPELL_COMBAT.." "..COMBAT_RATING_NAME9
 L[StatLogic.Stats.SpellHaste] = PLAYERSTAT_SPELL_COMBAT.." "..STAT_HASTE
 L[StatLogic.Stats.SpellHasteRating] = PLAYERSTAT_SPELL_COMBAT.." "..STAT_HASTE.." "..RATING
@@ -360,26 +284,21 @@ L[StatLogic.Stats.BonusArmor] = "Armor"
 
 L[StatLogic.Stats.Avoidance] = STAT_AVOIDANCE
 L[StatLogic.Stats.Dodge] = DODGE
-S[StatLogic.Stats.Dodge] = "Dodge"
 L[StatLogic.Stats.DodgeRating] = COMBAT_RATING_NAME3 -- COMBAT_RATING_NAME3 = "Dodge Rating"
 L[StatLogic.Stats.Parry] = PARRY
-S[StatLogic.Stats.Parry] = "Parry"
 L[StatLogic.Stats.ParryRating] = COMBAT_RATING_NAME4 -- COMBAT_RATING_NAME4 = "Parry Rating"
 L[StatLogic.Stats.BlockChance] = BLOCK_CHANCE
 L[StatLogic.Stats.BlockRating] = COMBAT_RATING_NAME5 -- COMBAT_RATING_NAME5 = "Block Rating"
 L[StatLogic.Stats.BlockValue] = "Block Value"
-S[StatLogic.Stats.BlockValue] = "Block"
 L[StatLogic.Stats.Miss] = MISS
 
 L[StatLogic.Stats.Defense] = DEFENSE
 L[StatLogic.Stats.DefenseRating] = COMBAT_RATING_NAME2.." "..RATING -- COMBAT_RATING_NAME2 = "Defense Rating"
 L[StatLogic.Stats.CritAvoidance] = CRIT_ABBR.." "..STAT_AVOIDANCE
-S[StatLogic.Stats.CritAvoidance] = "Crit Avoid"
 
 L[StatLogic.Stats.Resilience] = COMBAT_RATING_NAME15
 L[StatLogic.Stats.ResilienceRating] = COMBAT_RATING_NAME15.." "..RATING
 L[StatLogic.Stats.CritDamageReduction] = "Crit Damage Reduction"
-S[StatLogic.Stats.CritDamageReduction] = "Crit Dmg Reduction"
 L[StatLogic.Stats.PvPDamageReduction] = "PvP Damage Reduction"
 L[StatLogic.Stats.PvpPower] = ITEM_MOD_PVP_POWER_SHORT
 L[StatLogic.Stats.PvpPowerRating] = ITEM_MOD_PVP_POWER_SHORT .. " " .. RATING
@@ -390,3 +309,23 @@ L[StatLogic.Stats.NatureResistance] = RESISTANCE3_NAME
 L[StatLogic.Stats.FrostResistance] = RESISTANCE4_NAME
 L[StatLogic.Stats.ShadowResistance] = RESISTANCE5_NAME
 L[StatLogic.Stats.ArcaneResistance] = RESISTANCE6_NAME
+
+local S = LibStub("AceLocale-3.0"):NewLocale("RatingBusterShort", "itIT")
+S[StatLogic.Stats.Health] = "HP"
+S[StatLogic.Stats.Mana] = "MP"
+S[StatLogic.Stats.ManaRegen] = "MP5"
+S[StatLogic.Stats.ManaRegenNotCasting] = "MP5(NC)"
+S[StatLogic.Stats.HealthRegen] = "HP5"
+S[StatLogic.Stats.HealthRegenOutOfCombat] = "HP5(NC)"
+S[StatLogic.Stats.AttackPower] = "AP"
+S[StatLogic.Stats.MeleeCrit] = "Crit"
+S[StatLogic.Stats.RangedAttackPower] = "RAP"
+S[StatLogic.Stats.SpellDamage] = "Spell Dmg"
+S[StatLogic.Stats.HealingPower] = "Heal"
+S[StatLogic.Stats.SpellHit] = "Spell Hit"
+S[StatLogic.Stats.SpellCrit] = "Spell Crit"
+S[StatLogic.Stats.Dodge] = "Dodge"
+S[StatLogic.Stats.Parry] = "Parry"
+S[StatLogic.Stats.BlockValue] = "Block"
+S[StatLogic.Stats.CritAvoidance] = "Crit Avoid"
+S[StatLogic.Stats.CritDamageReduction] = "Crit Dmg Reduction"
