@@ -186,7 +186,7 @@ L["Select the secondary profile for use with the swap profile keybind. If spec p
 -- "%2$s $1$s" -> "Crit +1.34%"
 L["StatBreakdownOrder"] = "%s %s"
 L["numberSuffix"] = ""
-L["Show %s"] = SHOW.." %s"
+L["Show %s"] = "Show %s"
 L["Show Modified %s"] = "Show Modified %s"
 -- for hit rating showing both physical and spell conversions
 -- (+1.21%, S+0.98%)
@@ -194,19 +194,19 @@ L["Show Modified %s"] = "Show Modified %s"
 L["Spell"] = "Spell"
 
 -- Basic Attributes
-L[StatLogic.Stats.Strength] = SPELL_STAT1_NAME
-L[StatLogic.Stats.Agility] = SPELL_STAT2_NAME
-L[StatLogic.Stats.Stamina] = SPELL_STAT3_NAME
-L[StatLogic.Stats.Intellect] = SPELL_STAT4_NAME
-L[StatLogic.Stats.Spirit] = SPELL_STAT5_NAME
+L[StatLogic.Stats.Strength] = "Strength"
+L[StatLogic.Stats.Agility] = "Agility"
+L[StatLogic.Stats.Stamina] = "Stamina"
+L[StatLogic.Stats.Intellect] = "Intellect"
+L[StatLogic.Stats.Spirit] = "Spirit"
 L[StatLogic.Stats.AllStats] = "All Stats"
-L[StatLogic.Stats.Mastery] = STAT_MASTERY
-L[StatLogic.Stats.MasteryEffect] = SPELL_LASTING_EFFECT:format(STAT_MASTERY)
-L[StatLogic.Stats.MasteryRating] = STAT_MASTERY.." "..RATING
+L[StatLogic.Stats.Mastery] = "Mastery"
+L[StatLogic.Stats.MasteryEffect] = "Mastery Effect"
+L[StatLogic.Stats.MasteryRating] = "Mastery Rating"
 
 -- Resources
-L[StatLogic.Stats.Health] = HEALTH
-L[StatLogic.Stats.Mana] = MANA
+L[StatLogic.Stats.Health] = "Health"
+L[StatLogic.Stats.Mana] = "Mana"
 L[StatLogic.Stats.ManaRegen] = "Mana Regen"
 
 local ManaRegenOutOfCombat = "Mana Regen (Out of Combat)"
@@ -221,97 +221,97 @@ L[StatLogic.Stats.HealthRegen] = "Health Regen"
 L[StatLogic.Stats.HealthRegenOutOfCombat] = "Health Regen (Out of Combat)"
 
 -- Physical Stats
-L[StatLogic.Stats.AttackPower] = ATTACK_POWER_TOOLTIP
-L[StatLogic.Stats.FeralAttackPower] = "Feral "..ATTACK_POWER_TOOLTIP
+L[StatLogic.Stats.AttackPower] = "Attack Power"
+L[StatLogic.Stats.FeralAttackPower] = "Feral Attack Power"
 L[StatLogic.Stats.IgnoreArmor] = "Ignore Armor"
 L[StatLogic.Stats.ArmorPenetration] = "Armor Penetration"
-L[StatLogic.Stats.ArmorPenetrationRating] = ITEM_MOD_ARMOR_PENETRATION_RATING_SHORT
+L[StatLogic.Stats.ArmorPenetrationRating] = "Armor Penetration Rating"
 
 -- Weapon Stats
 L[StatLogic.Stats.AverageWeaponDamage] = "Average Damage"
 L[StatLogic.Stats.WeaponDPS] = "Damage Per Second"
 
-L[StatLogic.Stats.Hit] = STAT_HIT_CHANCE
-L[StatLogic.Stats.Crit] = MELEE_CRIT_CHANCE
-L[StatLogic.Stats.Haste] = STAT_HASTE
+L[StatLogic.Stats.Hit] = "Hit Chance"
+L[StatLogic.Stats.Crit] = "Crit Chance"
+L[StatLogic.Stats.Haste] = "Haste"
 
-L[StatLogic.Stats.HitRating] = ITEM_MOD_HIT_RATING_SHORT
-L[StatLogic.Stats.CritRating] = ITEM_MOD_CRIT_RATING_SHORT
-L[StatLogic.Stats.HasteRating] = ITEM_MOD_HASTE_RATING_SHORT
+L[StatLogic.Stats.HitRating] = "Hit Rating"
+L[StatLogic.Stats.CritRating] = "Crit Rating"
+L[StatLogic.Stats.HasteRating] = "Haste Rating"
 
 -- Melee Stats
-L[StatLogic.Stats.MeleeHit] = STAT_HIT_CHANCE
-L[StatLogic.Stats.MeleeHitRating] = COMBAT_RATING_NAME6 -- COMBAT_RATING_NAME6 = "Hit Rating"
-L[StatLogic.Stats.MeleeCrit] = MELEE_CRIT_CHANCE -- MELEE_CRIT_CHANCE = "Crit Chance"
-L[StatLogic.Stats.MeleeCritRating] = COMBAT_RATING_NAME9 -- COMBAT_RATING_NAME9 = "Crit Rating"
-L[StatLogic.Stats.MeleeHaste] = STAT_HASTE
-L[StatLogic.Stats.MeleeHasteRating] = STAT_HASTE.." "..RATING
+L[StatLogic.Stats.MeleeHit] = "Hit Chance"
+L[StatLogic.Stats.MeleeHitRating] = "Hit Rating"
+L[StatLogic.Stats.MeleeCrit] = "Crit Chance"
+L[StatLogic.Stats.MeleeCritRating] = "Crit Rating"
+L[StatLogic.Stats.MeleeHaste] = "Haste"
+L[StatLogic.Stats.MeleeHasteRating] = "Haste Rating"
 
-L[StatLogic.Stats.WeaponSkill] = "Weapon "..SKILL
-L[StatLogic.Stats.Expertise] = STAT_EXPERTISE
-L[StatLogic.Stats.ExpertiseRating] = STAT_EXPERTISE.." "..RATING
-L[StatLogic.Stats.DodgeReduction] = DODGE.." Reduction"
-L[StatLogic.Stats.ParryReduction] = PARRY.." Reduction"
+L[StatLogic.Stats.WeaponSkill] = "Weapon Skill"
+L[StatLogic.Stats.Expertise] = "Expertise"
+L[StatLogic.Stats.ExpertiseRating] = "Expertise Rating"
+L[StatLogic.Stats.DodgeReduction] = "Dodge Reduction"
+L[StatLogic.Stats.ParryReduction] = "Parry Reduction"
 
 -- Ranged Stats
-L[StatLogic.Stats.RangedAttackPower] = RANGED_ATTACK_POWER
-L[StatLogic.Stats.RangedHit] = PLAYERSTAT_RANGED_COMBAT.." "..STAT_HIT_CHANCE
-L[StatLogic.Stats.RangedHitRating] = PLAYERSTAT_RANGED_COMBAT.." "..COMBAT_RATING_NAME6 -- PLAYERSTAT_RANGED_COMBAT = "Ranged"
-L[StatLogic.Stats.RangedCrit] = PLAYERSTAT_RANGED_COMBAT.." "..MELEE_CRIT_CHANCE
-L[StatLogic.Stats.RangedCritRating] = PLAYERSTAT_RANGED_COMBAT.." "..COMBAT_RATING_NAME9
-L[StatLogic.Stats.RangedHaste] = PLAYERSTAT_RANGED_COMBAT.." "..STAT_HASTE
-L[StatLogic.Stats.RangedHasteRating] = PLAYERSTAT_RANGED_COMBAT.." "..STAT_HASTE.." "..RATING
+L[StatLogic.Stats.RangedAttackPower] = "Ranged Attack Power"
+L[StatLogic.Stats.RangedHit] = "Ranged Hit Chance"
+L[StatLogic.Stats.RangedHitRating] = "Ranged Hit Rating"
+L[StatLogic.Stats.RangedCrit] = "Ranged Crit Chance"
+L[StatLogic.Stats.RangedCritRating] = "Ranged Crit Rating"
+L[StatLogic.Stats.RangedHaste] = "Ranged Haste"
+L[StatLogic.Stats.RangedHasteRating] = "Ranged Haste Rating"
 
 -- Spell Stats
-L[StatLogic.Stats.SpellPower] = STAT_SPELLPOWER
-L[StatLogic.Stats.SpellDamage] = STAT_SPELLDAMAGE
+L[StatLogic.Stats.SpellPower] = "Spell Power"
+L[StatLogic.Stats.SpellDamage] = "Spell Damage"
 L[StatLogic.Stats.HealingPower] = "Healing" -- STAT_SPELL_HEALING
-L[StatLogic.Stats.SpellPenetration] = PLAYERSTAT_SPELL_COMBAT.." "..SPELL_PENETRATION
+L[StatLogic.Stats.SpellPenetration] = "Spell Penetration"
 
-L[StatLogic.Stats.HolyDamage] = SPELL_SCHOOL1_CAP.." "..DAMAGE
-L[StatLogic.Stats.FireDamage] = SPELL_SCHOOL2_CAP.." "..DAMAGE
-L[StatLogic.Stats.NatureDamage] = SPELL_SCHOOL3_CAP.." "..DAMAGE
-L[StatLogic.Stats.FrostDamage] = SPELL_SCHOOL4_CAP.." "..DAMAGE
-L[StatLogic.Stats.ShadowDamage] = SPELL_SCHOOL5_CAP.." "..DAMAGE
-L[StatLogic.Stats.ArcaneDamage] = SPELL_SCHOOL6_CAP.." "..DAMAGE
+L[StatLogic.Stats.HolyDamage] = "Holy Damage"
+L[StatLogic.Stats.FireDamage] = "Fire Damage"
+L[StatLogic.Stats.NatureDamage] = "Nature Damage"
+L[StatLogic.Stats.FrostDamage] = "Frost Damage"
+L[StatLogic.Stats.ShadowDamage] = "Shadow Damage"
+L[StatLogic.Stats.ArcaneDamage] = "Arcane Damage"
 
-L[StatLogic.Stats.SpellHit] = PLAYERSTAT_SPELL_COMBAT.." "..STAT_HIT_CHANCE
-L[StatLogic.Stats.SpellHitRating] = PLAYERSTAT_SPELL_COMBAT.." "..COMBAT_RATING_NAME6 -- PLAYERSTAT_SPELL_COMBAT = "Spell"
-L[StatLogic.Stats.SpellCrit] = PLAYERSTAT_SPELL_COMBAT.." "..MELEE_CRIT_CHANCE
-L[StatLogic.Stats.SpellCritRating] = PLAYERSTAT_SPELL_COMBAT.." "..COMBAT_RATING_NAME9
-L[StatLogic.Stats.SpellHaste] = PLAYERSTAT_SPELL_COMBAT.." "..STAT_HASTE
-L[StatLogic.Stats.SpellHasteRating] = PLAYERSTAT_SPELL_COMBAT.." "..STAT_HASTE.." "..RATING
+L[StatLogic.Stats.SpellHit] = "Spell Hit Chance"
+L[StatLogic.Stats.SpellHitRating] = "Spell Hit Rating"
+L[StatLogic.Stats.SpellCrit] = "Spell Crit Chance"
+L[StatLogic.Stats.SpellCritRating] = "Spell Crit Rating"
+L[StatLogic.Stats.SpellHaste] = "Spell Haste"
+L[StatLogic.Stats.SpellHasteRating] = "Spell Haste Rating"
 
 -- Tank Stats
-L[StatLogic.Stats.Armor] = ARMOR
-L[StatLogic.Stats.BonusArmor] = ARMOR
+L[StatLogic.Stats.Armor] = "Armor"
+L[StatLogic.Stats.BonusArmor] = "Armor"
 
-L[StatLogic.Stats.Avoidance] = STAT_AVOIDANCE
-L[StatLogic.Stats.Dodge] = DODGE
-L[StatLogic.Stats.DodgeRating] = COMBAT_RATING_NAME3 -- COMBAT_RATING_NAME3 = "Dodge Rating"
-L[StatLogic.Stats.Parry] = PARRY
-L[StatLogic.Stats.ParryRating] = COMBAT_RATING_NAME4 -- COMBAT_RATING_NAME4 = "Parry Rating"
-L[StatLogic.Stats.BlockChance] = BLOCK_CHANCE
-L[StatLogic.Stats.BlockRating] = COMBAT_RATING_NAME5 -- COMBAT_RATING_NAME5 = "Block Rating"
+L[StatLogic.Stats.Avoidance] = "Avoidance"
+L[StatLogic.Stats.Dodge] = "Dodge"
+L[StatLogic.Stats.DodgeRating] = "Dodge Rating"
+L[StatLogic.Stats.Parry] = "Parry"
+L[StatLogic.Stats.ParryRating] = "Parry Rating"
+L[StatLogic.Stats.BlockChance] = "Block Chance"
+L[StatLogic.Stats.BlockRating] = "Block Rating"
 L[StatLogic.Stats.BlockValue] = "Block Value"
-L[StatLogic.Stats.Miss] = MISS
+L[StatLogic.Stats.Miss] = "Miss"
 
-L[StatLogic.Stats.Defense] = DEFENSE
-L[StatLogic.Stats.DefenseRating] = COMBAT_RATING_NAME2.." "..RATING -- COMBAT_RATING_NAME2 = "Defense Rating"
-L[StatLogic.Stats.CritAvoidance] = CRIT_ABBR.." "..STAT_AVOIDANCE
+L[StatLogic.Stats.Defense] = "Defense"
+L[StatLogic.Stats.DefenseRating] = "Defense Rating"
+L[StatLogic.Stats.CritAvoidance] = "Crit Avoidance"
 
-L[StatLogic.Stats.Resilience] = COMBAT_RATING_NAME15
-L[StatLogic.Stats.ResilienceRating] = COMBAT_RATING_NAME15 .. " " .. RATING
+L[StatLogic.Stats.Resilience] = "Resilience"
+L[StatLogic.Stats.ResilienceRating] = "Resilience Rating"
 L[StatLogic.Stats.CritDamageReduction] = "Crit Damage Reduction"
 L[StatLogic.Stats.PvPDamageReduction] = "PvP Damage Reduction"
-L[StatLogic.Stats.PvpPower] = ITEM_MOD_PVP_POWER_SHORT
-L[StatLogic.Stats.PvpPowerRating] = ITEM_MOD_PVP_POWER_SHORT .. " " .. RATING
+L[StatLogic.Stats.PvpPower] = "PvP Power"
+L[StatLogic.Stats.PvpPowerRating] = "PvP Power Rating"
 
-L[StatLogic.Stats.FireResistance] = RESISTANCE2_NAME
-L[StatLogic.Stats.NatureResistance] = RESISTANCE3_NAME
-L[StatLogic.Stats.FrostResistance] = RESISTANCE4_NAME
-L[StatLogic.Stats.ShadowResistance] = RESISTANCE5_NAME
-L[StatLogic.Stats.ArcaneResistance] = RESISTANCE6_NAME
+L[StatLogic.Stats.FireResistance] = "Fire Resistance"
+L[StatLogic.Stats.NatureResistance] = "Nature Resistance"
+L[StatLogic.Stats.FrostResistance] = "Frost Resistance"
+L[StatLogic.Stats.ShadowResistance] = "Shadow Resistance"
+L[StatLogic.Stats.ArcaneResistance] = "Arcane Resistance"
 
 local S = LibStub("AceLocale-3.0"):NewLocale("RatingBusterShort", "enUS", true)
 S[StatLogic.Stats.Health] = "HP"
