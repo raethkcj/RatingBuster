@@ -11,6 +11,8 @@ Description: Converts combat ratings in tooltips into normal percentages.
 ---------------
 local StatLogic = LibStub("StatLogic")
 local L = LibStub("AceLocale-3.0"):GetLocale("RatingBuster")
+-- Short locale strings for breakdowns
+addon.S = LibStub("AceLocale-3.0"):GetLocale("RatingBusterShort")
 local S = setmetatable(addon.S, { __index = L })
 ---@cast L RatingBusterLocale
 
@@ -2483,7 +2485,7 @@ end
 ---@param endPosition integer
 ---@return integer
 local function getBreakdownPosition(text, stat, startPosition, endPosition)
-	local patterns = L["statPatterns"][stat]
+	local patterns = addon.P[stat]
 	if patterns then
 		local lowerText = text:utf8lower()
 		for _, pattern in ipairs(patterns) do
