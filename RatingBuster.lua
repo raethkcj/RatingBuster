@@ -4798,64 +4798,43 @@ function RatingBuster:StatSummary(tooltip, lines, link, statModContext)
 	local output = {}
 	output.numLines = numLines
 	for _, t in ipairs(summary) do
-		local stat, s, d1, d2 = t.stat, t.sum, t.diff1, t.diff2
-		local right, left
-		local skip
+		local skip = false
 		if not showZeroValueStat then
-			if (s == 0 or not s) and (d1 == 0 or not d1) and (d2 == 0 or not d2) then
+			if (t.sum == 0 or not t.sum) and (t.diff1 == 0 or not t.diff1) and (t.diff2 == 0 or not t.diff2) then
 				skip = true
 			end
 		end
 		if not skip then
-			if calcSum and calcDiff then
-				if s then
-					local statText = addon.FormatRoundedStat(stat, s) or "0"
-					if d1 then
-						local diffText1 = colorNum(addon.FormatRoundedStat(stat, d1, true) or "0", d1)
-						if d2 then
-							local diffText2 = colorNum(addon.FormatRoundedStat(stat, d2, true) or "0", d2)
-							right = ("%s (%s||%s)"):format(statText, diffText1, diffText2)
-						else
-							right = ("%s (%s)"):format(statText, diffText1)
-						end
-					else
-						right = statText
-					end
-				else
-					if d1 then
-						local diffText1 = colorNum(addon.FormatRoundedStat(stat, d1, true) or "0", d1)
-						if d2 then
-							local diffText2 = colorNum(addon.FormatRoundedStat(stat, d2, true) or "0", d2)
-							right = ("(%s||%s)"):format(diffText1, diffText2)
-						else
-							right = ("(%s)"):format(diffText1)
-						end
-					end
+			local statText, diffText1, diffText2
+			if t.sum and calcSum then
+				statText = addon.FormatRoundedStat(t.stat, t.sum) or "0"
+			end
+			local diffText = ""
+			if t.diff1 and calcDiff then
+				diffText1 = colorNum(addon.FormatRoundedStat(t.stat, t.diff1, true) or "0", t.diff1)
+				if t.diff2 then
+					diffText2 = colorNum(addon.FormatRoundedStat(t.stat, t.diff2, true) or "0", t.diff2)
 				end
-			elseif calcSum then
-				if s then
-					local statText = addon.FormatRoundedStat(stat, s)
-					right = statText
-				end
-			elseif calcDiff then
-				if d1 then
-					local diffText1 = colorNum(addon.FormatRoundedStat(stat, d1, true) or "0", d1)
-					if d2 then
-						local diffText2 = colorNum(addon.FormatRoundedStat(stat, d2, true) or "0", d2)
-						right = ("%s||%s"):format(diffText1, diffText2)
-					else
-						right = diffText1
-					end
+				diffText = table.concat({
+					diffText1 or diffText2,
+					diffText1 and diffText2
+				}, "||")
+				if calcSum then
+					diffText = string.format("(%s)", diffText)
 				end
 			end
-			if right then
-				left = L[stat]
-				tinsert(output, {left, right})
+			if statText or diffText then
+				local left = L[t.stat]
+				local right = table.concat({
+					statText or diffText,
+					statText and diffText
+				}, " ")
+				tinsert(output, { left,  right })
 			end
 		end
 	end
-	-- sort alphabetically if option enabled
 	if db.global.sumSortAlpha then
+		-- Sort alphabetically
 		tsort(output, sumSortAlphaComp)
 	end
 	-- Write cache
