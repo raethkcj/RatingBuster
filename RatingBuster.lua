@@ -2597,33 +2597,12 @@ end
 function RatingBuster:GetBreakdownText(breakdownStats)
 	local effects = {}
 	-- Group effects with identical values
-	for statID, effect in pairs(breakdownStats) do
-		if type(statID) == "table" and statID.isPercent or statID == "Spell" then
-			if floor(abs(effect) * 100 + 0.5) > 0 then
-				effect = ("%+.2f"):format(effect):gsub("(%.%d-)0+$", "%1"):trim(".") .. "%"
-				effects[effect] = effects[effect] or {}
+	for statID, value in pairs(breakdownStats) do
+		local effect = addon.FormatRoundedStat(statID, value)
+		if effect then
+			effects[effect] = effects[effect] or {}
+			if statID ~= "Decimal" and statID ~= "Percent" then
 				tinsert(effects[effect], S[statID])
-			end
-		elseif statID == "Percent" then
-			if floor(abs(effect) * 100 + 0.5) > 0 then
-				effect = ("%+.2f"):format(effect):gsub("(%.%d-)0+$", "%1"):trim(".") .. "%"
-				effects[effect] = effects[effect] or {}
-			end
-		else
-			if floor(abs(effect) * 10 + 0.5) > 0 then
-				effect = ("%+.1f"):format(effect):gsub("(%.%d-)0+$", "%1"):trim(".")
-			elseif floor(abs(effect) + 0.5) > 0 then
-				effect = ("%+.0f"):format(effect)
-			else
-				-- Effect is too small to show
-				effect = false
-			end
-
-			if effect then
-				effects[effect] = effects[effect] or {}
-				if statID ~= "Decimal" then
-					tinsert(effects[effect], S[statID])
-				end
 			end
 		end
 	end
