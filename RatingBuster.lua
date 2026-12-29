@@ -2560,38 +2560,51 @@ function RatingBuster:ProcessLine(text, link, color, statModContext)
 	return text
 end
 
+local statFormat = "%%%s.%df"
+
+---@param statID Stat|"Spell"|"Decimal"|"Percent"
+---@param value number
+---@param signed boolean?
+---@return string?
+function addon.FormatRoundedStat(statID, value, signed)
+	local sign = signed and "+" or ""
+	local text
+	if type(statID) == "table" and statID.isPercent or statID == "Spell" then
+		if floor(abs(value) * 100 + 0.5) > 0 then
+			local format = statFormat:format(sign, 2)
+			text = format:format(value):gsub("(%.%d-)0+$", "%1"):trim(".") .. "%"
+		end
+	elseif statID == "Percent" then
+		if floor(abs(value) * 100 + 0.5) > 0 then
+			local format = statFormat:format(sign, 2)
+			text = format:format(value):gsub("(%.%d-)0+$", "%1"):trim(".") .. "%"
+		end
+	else
+		if floor(abs(value) * 10 + 0.5) > 0 then
+			local format = statFormat:format(sign, 1)
+			text = format:format(value):gsub("(%.%d-)0+$", "%1"):trim(".")
+		elseif floor(abs(value) + 0.5) > 0 then
+			local format = statFormat:format(sign, 0)
+			text = format:format(value)
+		else
+			-- Effect is too small to show
+			return
+		end
+	end
+	return text
+end
+
 ---@param breakdownStats StatTable
 ---@return string
 function RatingBuster:GetBreakdownText(breakdownStats)
 	local effects = {}
 	-- Group effects with identical values
-	for statID, effect in pairs(breakdownStats) do
-		if type(statID) == "table" and statID.isPercent or statID == "Spell" then
-			if floor(abs(effect) * 100 + 0.5) > 0 then
-				effect = ("%+.2f"):format(effect):gsub("(%.%d-)0+$", "%1"):trim(".") .. "%"
-				effects[effect] = effects[effect] or {}
+	for statID, value in pairs(breakdownStats) do
+		local effect = addon.FormatRoundedStat(statID, value)
+		if effect then
+			effects[effect] = effects[effect] or {}
+			if statID ~= "Decimal" and statID ~= "Percent" then
 				tinsert(effects[effect], S[statID])
-			end
-		elseif statID == "Percent" then
-			if floor(abs(effect) * 100 + 0.5) > 0 then
-				effect = ("%+.2f"):format(effect):gsub("(%.%d-)0+$", "%1"):trim(".") .. "%"
-				effects[effect] = effects[effect] or {}
-			end
-		else
-			if floor(abs(effect) * 10 + 0.5) > 0 then
-				effect = ("%+.1f"):format(effect):gsub("(%.%d-)0+$", "%1"):trim(".")
-			elseif floor(abs(effect) + 0.5) > 0 then
-				effect = ("%+.0f"):format(effect)
-			else
-				-- Effect is too small to show
-				effect = false
-			end
-
-			if effect then
-				effects[effect] = effects[effect] or {}
-				if statID ~= "Decimal" then
-					tinsert(effects[effect], S[statID])
-				end
 			end
 		end
 	end
@@ -3446,6 +3459,7 @@ local HIGHLIGHT_FONT_COLOR_CODE = HIGHLIGHT_FONT_COLOR_CODE -- "|cffffffff" Whit
 local RED_FONT_COLOR_CODE = RED_FONT_COLOR_CODE -- "|cffffffff" White
 local FONT_COLOR_CODE_CLOSE = FONT_COLOR_CODE_CLOSE -- "|r"
 local function colorNum(text, num)
+	if not num then return end
 	if num > 0 then
 		return GREEN_FONT_COLOR_CODE..text..FONT_COLOR_CODE_CLOSE
 	elseif num < 0 then
@@ -4765,115 +4779,43 @@ function RatingBuster:StatSummary(tooltip, lines, link, statModContext)
 	local output = {}
 	output.numLines = numLines
 	for _, t in ipairs(summary) do
-		local stat, s, d1, d2 = t.stat, t.sum, t.diff1, t.diff2
-		local isPercent = stat.isPercent
-		local right, left
-		local skip
+		local skip = false
 		if not showZeroValueStat then
-			if (s == 0 or not s) and (d1 == 0 or not d1) and (d2 == 0 or not d2) then
+			if (t.sum == 0 or not t.sum) and (t.diff1 == 0 or not t.diff1) and (t.diff2 == 0 or not t.diff2) then
 				skip = true
 			end
 		end
 		if not skip then
-			if calcSum and calcDiff then
-				local d = ((not s) or ((s - floor(s)) == 0)) and ((not d1) or ((d1 - floor(d1)) == 0)) and ((not d2) or ((d2 - floor(d2)) == 0)) and not isPercent
-				if s then
-					if d then
-						s = ("%d"):format(s)
-					elseif isPercent then
-						s = ("%.2f%%"):format(s)
-					else
-						s = ("%.1f"):format(s)
-					end
-					if d1 then
-						if d then
-							d1 = colorNum(("%+d"):format(d1), d1)
-						elseif isPercent then
-							d1 = colorNum(("%+.2f%%"):format(d1), d1)
-						else
-							d1 = colorNum(("%+.1f"):format(d1), d1)
-						end
-						if d2 then
-							if d then
-								d2 = colorNum(("%+d"):format(d2), d2)
-							elseif isPercent then
-								d2 = colorNum(("%+.2f%%"):format(d2), d2)
-							else
-								d2 = colorNum(("%+.1f"):format(d2), d2)
-							end
-							right = ("%s (%s||%s)"):format(s, d1, d2)
-						else
-							right = ("%s (%s)"):format(s, d1)
-						end
-					else
-						right = s
-					end
-				else
-					if d1 then
-						if d then
-							d1 = colorNum(("%+d"):format(d1), d1)
-						elseif isPercent then
-							d1 = colorNum(("%+.2f%%"):format(d1), d1)
-						else
-							d1 = colorNum(("%+.1f"):format(d1), d1)
-						end
-						if d2 then
-							if d then
-								d2 = colorNum(("%+d"):format(d2), d2)
-							elseif isPercent then
-								d2 = colorNum(("%+.2f%%"):format(d2), d2)
-							else
-								d2 = colorNum(("%+.1f"):format(d2), d2)
-							end
-							right = ("(%s||%s)"):format(d1, d2)
-						else
-							right = ("(%s)"):format(d1)
-						end
-					end
+			local statText, diffText1, diffText2
+			if t.sum and calcSum then
+				statText = addon.FormatRoundedStat(t.stat, t.sum) or "0"
+			end
+			local diffText = ""
+			if t.diff1 and calcDiff then
+				diffText1 = colorNum(addon.FormatRoundedStat(t.stat, t.diff1, true) or "0", t.diff1)
+				if t.diff2 then
+					diffText2 = colorNum(addon.FormatRoundedStat(t.stat, t.diff2, true) or "0", t.diff2)
 				end
-			elseif calcSum then
-				if s then
-					if (s - floor(s)) == 0 then
-						s = ("%d"):format(s)
-					elseif isPercent then
-						s = ("%.2f%%"):format(s)
-					else
-						s = ("%.1f"):format(s)
-					end
-					right = s
-				end
-			elseif calcDiff then
-				local d = ((not d1) or (d1 - floor(d1)) == 0) and ((not d2) or ((d2 - floor(d2)) == 0))
-				if d1 then
-					if d then
-						d1 = colorNum(("%+d"):format(d1), d1)
-					elseif isPercent then
-						d1 = colorNum(("%+.2f%%"):format(d1), d1)
-					else
-						d1 = colorNum(("%+.1f"):format(d1), d1)
-					end
-					if d2 then
-						if d then
-							d2 = colorNum(("%+d"):format(d2), d2)
-						elseif isPercent then
-							d2 = colorNum(("%+.2f%%"):format(d2), d2)
-						else
-							d2 = colorNum(("%+.1f"):format(d2), d2)
-						end
-						right = ("%s||%s"):format(d1, d2)
-					else
-						right = d1
-					end
+				diffText = table.concat({
+					diffText1 or diffText2,
+					diffText1 and diffText2
+				}, "||")
+				if calcSum then
+					diffText = string.format("(%s)", diffText)
 				end
 			end
-			if right then
-				left = L[stat]
-				tinsert(output, {left, right})
+			if statText or diffText then
+				local left = L[t.stat]
+				local right = table.concat({
+					statText or diffText,
+					statText and diffText
+				}, " ")
+				tinsert(output, { left,  right })
 			end
 		end
 	end
-	-- sort alphabetically if option enabled
 	if db.global.sumSortAlpha then
+		-- Sort alphabetically
 		tsort(output, sumSortAlphaComp)
 	end
 	-- Write cache
